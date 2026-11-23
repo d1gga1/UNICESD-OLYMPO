@@ -153,6 +153,10 @@ IMAGES = {
     "__IMG_VO_AFEIP_BUCALO__": "img/voce/afeip-20anni-bucalo.webp",
     "__IMG_VO_AFEIP_PLATEA__": "img/voce/afeip-20anni-platea.webp",
     "__IMG_VO_AFEIP_SALA__": "img/voce/afeip-20anni-sala.webp",
+    # 23 novembre 2026: Encomio Accademico con lode e resoconto Open Day osteopatia
+    "__IMG_VO_ENCOMIO__": "img/voce/encomio-accademico-di-carlo.webp",
+    "__IMG_VO_OSTEO_CONVEGNO__": "img/voce/openday-osteopatia-22nov2026-convegno.webp",
+    "__IMG_VO_OSTEO_ENCOMIO__": "img/voce/openday-osteopatia-22nov2026-encomio.webp",
     # 20 novembre 2026: Open Day Diventa Osteopata, ISFOA-MCU Roma, 22 novembre
     "__IMG_OPENDAY_22NOV__": "img/eventi/openday-osteopatia-22nov2026.webp",
     # 19 novembre 2026: concorso Polizia di Stato (EIPASS), agente immobiliare in Romania

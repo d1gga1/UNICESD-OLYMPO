@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unicesd-olympo.com/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -23,7 +23,11 @@
       <image:title>UNICESD Olympo</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/eventi/openday-osteopatia-22nov2026.webp</image:loc>
+      <image:loc>https://unicesd-olympo.com/assets/voce/encomio-accademico-di-carlo.webp</image:loc>
+      <image:title>Attestato di Encomio Accademico con lode al prof. Calogero Di Carlo, Roma, 13 novembre 2026</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/openday-osteopatia-22nov2026-convegno.webp</image:loc>
       <image:title>Locandina Open Day Università ISFOA-MCU: Diventa Osteopata, Laurea in Scienze Osteopatiche A.A. 2026-2027. Domenica 22 novembre 2026 al Campus ISFOA-MCU presso l&#x27;Istituto Poliziano, Via della Travicella 55/61, Roma. Fra i relatori il Prof. Calogero Di Carlo, presidente Università Centro Studi Olympo</image:title>
     </image:image>
     <image:image>
@@ -452,12 +456,16 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/calogero-di-carlo/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://unicesd-olympo.com/assets/founder-cers.webp</image:loc>
       <image:title>Calogero Di Carlo, fondatore di UNICESD Olympo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/encomio-accademico-di-carlo.webp</image:loc>
+      <image:title>Attestato di Encomio Accademico con lode conferito dalla Commissione al prof. Calogero Di Carlo. Roma, Sede Regione Lazio, 13 novembre 2026. Firmato dal Prof. Dott. Cav. Francesco Longobardi, presidente Associazione ONLUS MEDEA ODV, e dal Prof. Dott. Cav. Vincenzo Mallamaci, rettore vicario generale Università ISFOA</image:title>
     </image:image>
     <image:image>
       <image:loc>https://unicesd-olympo.com/assets/eccellenze.webp</image:loc>
@@ -482,12 +490,24 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/la-voce-dell-olympo/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/encomio-accademico-di-carlo.webp</image:loc>
+      <image:title>Attestato di Encomio Accademico con lode al prof. Calogero Di Carlo, Roma, Sede Regione Lazio, 13 novembre 2026</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/openday-osteopatia-22nov2026-convegno.webp</image:loc>
+      <image:title>Convegno sull&#x27;osteopatia, Open Day Università ISFOA-MCU, Roma 22 novembre 2026: intervento del prof. Calogero Di Carlo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/openday-osteopatia-22nov2026-encomio.webp</image:loc>
+      <image:title>Diventa Osteopata, Laurea in Scienze Osteopatiche A.A. 2026-2027: Open Day del 22 novembre 2026 ed Encomio Accademico con lode al prof. Calogero Di Carlo</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://unicesd-olympo.com/assets/eventi/openday-osteopatia-22nov2026.webp</image:loc>
-      <image:title>Locandina Open Day Università ISFOA-MCU: Diventa Osteopata, Laurea in Scienze Osteopatiche A.A. 2026-2027, domenica 22 novembre 2026, Roma, Via della Travicella 55/61</image:title>
+      <image:title>Locandina dell&#x27;Open Day Diventa Osteopata, 22 novembre 2026, Roma</image:title>
     </image:image>
     <image:image>
       <image:loc>https://unicesd-olympo.com/assets/voce/polizia-vice-ispettori-informatici.webp</image:loc>
@@ -596,11 +616,15 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/eventi/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/eventi/openday-osteopatia-22nov2026.webp</image:loc>
+      <image:loc>https://unicesd-olympo.com/assets/voce/encomio-accademico-di-carlo.webp</image:loc>
+      <image:title>Attestato di Encomio Accademico con lode al prof. Calogero Di Carlo, Roma, 13 novembre 2026</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://unicesd-olympo.com/assets/voce/openday-osteopatia-22nov2026-convegno.webp</image:loc>
       <image:title>Locandina Open Day Università ISFOA-MCU: Diventa Osteopata, Laurea in Scienze Osteopatiche A.A. 2026-2027. Domenica 22 novembre 2026 al Campus ISFOA-MCU presso l&#x27;Istituto Poliziano, Via della Travicella 55/61, Roma. Fra i relatori il Prof. Calogero Di Carlo, presidente Università Centro Studi Olympo</image:title>
     </image:image>
     <image:image>
@@ -1348,7 +1372,7 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/firenze/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

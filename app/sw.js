@@ -1,6 +1,6 @@
 /* UNICESD Studenti - service worker dell'app (/app/). Generato da build_pages.py */
-const V = 'uo-app-7795128229';
-const SHELL = ["/app/", "/assets/css/site.css?v=6679e1e4", "/assets/js/site.js?v=b0d10fba", "/assets/icons/app-192.png", "/assets/icons/icon.svg", "/assets/icons/icon-192.png", "/assets/logo-light-480.webp"];
+const V = 'uo-app-d4ed283169';
+const SHELL = ["/app/", "/assets/css/site.css?v=c5d727e3", "/assets/js/site.js?v=b0d10fba", "/assets/icons/app-192.png", "/assets/icons/icon.svg", "/assets/icons/icon-192.png", "/assets/logo-light-480.webp"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

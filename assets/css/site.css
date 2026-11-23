@@ -2339,6 +2339,49 @@ body.rv-lock{overflow:hidden}
 .ev-prev{margin-top:4px}
 .ev-prev>.ev-feat:first-child{margin-top:22px!important}
 .tabs-lbl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin:0 0 12px}
+/* ---------- ENCOMIO ACCADEMICO (23 novembre 2026) ---------- */
+.enc{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-top:56px;padding:44px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(243,210,122,.13),rgba(10,22,52,.92) 42%,rgba(10,22,52,.96));border:1px solid rgba(243,210,122,.55);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04)}
+.enc-glow{position:absolute;inset:-40% auto auto -20%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(243,210,122,.28),transparent 65%);pointer-events:none;animation:encGlow 7s ease-in-out infinite alternate}
+@keyframes encGlow{to{transform:translate(12%,10%) scale(1.1);opacity:.7}}
+.enc-cert{position:relative;z-index:1;display:block;text-decoration:none;transform:rotate(-1.6deg);transition:transform .6s var(--ease)}
+.enc-cert:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+.enc-frame{display:block;padding:12px;border-radius:6px;background:linear-gradient(145deg,#f7e1a0,#b8892f 40%,#f3d27a 60%,#9c7224);box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 60px rgba(243,210,122,.25)}
+.enc-frame img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.enc-zoom{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:100px;background:#0b1838;border:1px solid rgba(243,210,122,.6);color:#f3d27a;font-family:'Sora';font-size:12px;font-weight:600;letter-spacing:.04em}
+.enc-body{position:relative;z-index:1}
+.enc-seal{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#0b1838;background:linear-gradient(145deg,#f7e1a0,#c99a3c);box-shadow:0 0 30px rgba(243,210,122,.5);margin-bottom:18px}
+.enc-eyebrow{font-family:'Sora';font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#f3d27a;margin-bottom:10px}
+.enc-title{font-family:'Sora';font-size:clamp(30px,4vw,46px);line-height:1.05;color:#fff;margin:0 0 8px}
+.enc-title span{display:block;font-style:italic;font-weight:500;background:linear-gradient(90deg,#f7e1a0,#d4a646,#f7e1a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.enc-to{font-size:18px;color:#d6e0f6;margin-bottom:22px}
+.enc-to b{color:#fff}
+.enc-quote{margin:0 0 24px;padding:18px 22px;border-left:3px solid #d4a646;border-radius:0 14px 14px 0;background:rgba(243,210,122,.07);color:#eef2fb;font-size:16.5px;line-height:1.6;font-style:italic}
+.enc-meta{display:grid;gap:10px;margin-bottom:22px}
+.enc-meta>div{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14px;line-height:1.45}
+.enc-meta b{color:#f3d27a;font-family:'Sora';font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.enc-meta span{color:#c9d5ef}
+@media (max-width:900px){
+  .enc{grid-template-columns:1fr;gap:40px;padding:28px 20px}
+  .enc-cert{max-width:420px;margin:0 auto;width:100%}
+  .enc-meta>div{grid-template-columns:1fr;gap:2px}
+}
+/* attestato nella notizia della Voce */
+.vo-media.vo-cert{position:relative;padding:10px;background:linear-gradient(145deg,#f7e1a0,#b8892f 40%,#f3d27a 60%,#9c7224);border-color:rgba(243,210,122,.7);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 50px rgba(243,210,122,.22)}
+.vo-media.vo-cert img{border-radius:8px}
+.vo-cert-tag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:100px;background:rgba(11,24,56,.92);border:1px solid rgba(243,210,122,.6);color:#f3d27a;font-family:'Sora';font-size:12px;font-weight:600}
+/* versione compatta in cima all'agenda */
+.enc-mini{grid-template-columns:200px 1fr;gap:36px;margin:0 0 26px;padding:28px 34px;text-decoration:none;color:inherit;transition:border-color .4s,transform .5s var(--ease)}
+.enc-mini:hover{border-color:rgba(243,210,122,.9);transform:translateY(-3px)}
+.enc-mini .enc-cert{transform:rotate(-2.5deg)}
+.enc-mini:hover .enc-cert{transform:rotate(0) scale(1.03)}
+.enc-mini .enc-frame{padding:8px}
+.enc-mini .enc-body{display:flex;flex-direction:column}
+.enc-mini .enc-title{font-size:clamp(26px,3.2vw,38px)}
+.enc-mini .enc-to{font-size:15.5px;margin-bottom:14px}
+.enc-mini .enc-quote{display:block;font-size:15px;margin-bottom:18px;padding:12px 18px}
+@media (max-width:700px){.enc-mini{grid-template-columns:1fr;padding:24px 18px;gap:26px}.enc-mini .enc-cert{max-width:220px;margin:0 auto}}
 
 /* ===== pagine interne (build_pages.py) ===== */
 .phero{padding:64px 0 60px;background:radial-gradient(ellipse 130% 110% at 50% 0%,#101e4e 0%,#0a1130 55%,#050a1c 100%);overflow:hidden}
