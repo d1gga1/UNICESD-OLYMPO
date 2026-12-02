@@ -153,6 +153,10 @@ IMAGES = {
     "__IMG_VO_AFEIP_BUCALO__": "img/voce/afeip-20anni-bucalo.webp",
     "__IMG_VO_AFEIP_PLATEA__": "img/voce/afeip-20anni-platea.webp",
     "__IMG_VO_AFEIP_SALA__": "img/voce/afeip-20anni-sala.webp",
+    # 2 dicembre 2026: ECP Universo Humanitas Salerno (polo 00004)
+    "__IMG_SALERNO_LOC__": "img/voce/ecp-salerno-locandina.webp",
+    "__IMG_SALERNO_SEDE__": "img/salerno-lungomare.webp",
+    "__IMG_HUMANITAS__": "img/partner/universo-humanitas.webp",
     # 23 novembre 2026: Encomio Accademico con lode e resoconto Open Day osteopatia
     "__IMG_VO_ENCOMIO__": "img/voce/encomio-accademico-di-carlo.webp",
     "__IMG_VO_OSTEO_CONVEGNO__": "img/voce/openday-osteopatia-22nov2026-convegno.webp",
