@@ -19,12 +19,12 @@ REPO = HERE.parent / "repo-github"
 URL = "https://unicesd-olympo.com/firenze/"
 
 SEDE = {
-    "indirizzo": "",            # es. "Via dei Servi 12"
+    "indirizzo": "Via Gordigiani 38c",            # es. "Via dei Servi 12"
     "cap": "",                  # es. "50122"
     "orari": "Su appuntamento",
     "referente": "",            # es. "Mario Rossi"
-    "telefono": "",             # es. "+39 055 000 0000" (vuoto = si usano i numeri nazionali)
-    "email": "info@unicesd-olympo.com",
+    "telefono": "+39 392 629 9663",             # es. "+39 055 000 0000" (vuoto = si usano i numeri nazionali)
+    "email": "unicesd.firenze@gmail.com",
 }
 
 
@@ -52,7 +52,7 @@ def sezione_sede():
     tel_html = ""
     if SEDE["telefono"].strip():
         tel_html = (f'<a class="fi-tel" href="tel:{esc_tel(SEDE["telefono"])}">{SEDE["telefono"]}</a>'
-                    f'<small>{SEDE["referente"] or "Sede di Firenze"}</small>')
+                    f'<small>{SEDE["referente"] or "UNICESD Firenze"}</small>')
     tel_html += ('<a class="fi-tel" href="tel:+393509651711">+39 350 965 1711</a><small>Calogero Di Carlo</small>'
                  '<a class="fi-tel" href="tel:+393281376792">+39 328 137 6792</a><small>Segreteria UNICESD Olympo</small>')
     ref = f'<li><b>Referente</b><span>{SEDE["referente"]}</span></li>' if SEDE["referente"].strip() else ""
@@ -65,7 +65,7 @@ def sezione_sede():
     <div class="sec-head center rv">
       <div class="eyebrow"><em></em> UNICESD Olympo Firenze</div>
       <h2>Il Centro Studi, <span class="grad">ora anche a Firenze</span></h2>
-      <p>La sede fiorentina porta in Toscana il modello UNICESD Olympo: orientamento gratuito, tutor dedicato e percorsi universitari online, con gli esami nelle sedi convenzionate con l'ateneo.</p>
+      <p>La sede fiorentina porta in Toscana il modello UNICESD Olympo: orientamento gratuito, tutor dedicato e percorsi universitari online. Ci trovi al polo di studio CemoForm, con e-Campus Universit&agrave;: sede d'esame e saletta per lo studio condiviso.</p>
     </div>
     <div class="fi-grid">
       <div class="fi-cards">
@@ -147,7 +147,6 @@ def schema():
              "parentOrganization": {"@id": "https://unicesd-olympo.com/#organizzazione"},
              "address": addr, "email": SEDE["email"],
              "telephone": SEDE["telefono"].strip() or "+39 350 965 1711",
-             "geo": {"@type": "GeoCoordinates", "latitude": 43.7696, "longitude": 11.2558},
              "areaServed": {"@type": "AdministrativeArea", "name": "Toscana"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://unicesd-olympo.com/"},
