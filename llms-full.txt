@@ -4444,6 +4444,13 @@ Ogni polo UNICESD Olympo ha un codice progressivo che lo identifica nella rete: 
 Obiettivo 1000 poli
 0 250 500 750 1.000
 1 polo aperto 999 ancora da aprire · Apri il tuo polo →
+➤ Il polo più vicino a me
+Mappa
+Schede
+Tieni premuto Ctrl ( ⌘ su Mac) e usa la rotella per lo zoom
+Polo aperto Sede centrale Regione da aprire
+I poli della rete
+00006 Il prossimo polo può essere il tuo Requisiti e condizioni per entrare nella rete →
 Polo n° 00001
 Attivo
 #### Global Campus Licata
