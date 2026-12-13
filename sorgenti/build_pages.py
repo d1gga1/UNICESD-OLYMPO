@@ -491,7 +491,7 @@ def build_pages():
     for p in PAGES:
         url = p["url"]
         trail = [("/", "Home"), (url, p["name"])]
-        main = page_hero(trail, p["eyebrow"], p["h1"], p["lead"], cta=not p.get("contact"))
+        main = page_hero(trail, p["eyebrow"], p["h1"], p["lead"], cta=not (p.get("contact") or p.get("no_cta")))
         if p.get("contact"):
             main += contact_block()
         if p.get("hubs"):

@@ -4436,14 +4436,7 @@ Sintesi: I poli UNICESD Olympo aperti sul territorio, ognuno con il suo codice: 
 - Poli aperti
 La rete sul territorio
 ## I poli aperti
-Orientamento, iscrizioni e assistenza vicino a casa: ecco i poli della rete UNICESD Olympo, da Global Campus Licata, polo n° 00001, alla sede di Agrigento in Via Carcino 2, polo n° 00003, dall'ECP Universo Humanitas sul lungomare di Salerno, polo n° 00004, al nuovo polo CemoForm di Firenze, polo n° 00005.
-Richiedi informazioni Chiama +39 350 965 1711
-### I poli aperti
-Ogni polo UNICESD Olympo ha un codice progressivo che lo identifica nella rete: è il punto dove lo studente trova orientamento, iscrizione e assistenza vicino a casa, con gli stessi percorsi e lo stesso metodo del Centro Studi.
-1 / 1.000
-Obiettivo 1000 poli
-0 250 500 750 1.000
-1 polo aperto 999 ancora da aprire · Apri il tuo polo →
+Orientamento, iscrizioni e assistenza vicino a casa.
 ➤ Il polo più vicino a me
 Illustrata
 Mappa
@@ -4459,6 +4452,12 @@ Tieni premuto Ctrl ( ⌘ su Mac) e usa la rotella per lo zoom
 Polo aperto Sede centrale Regione da aprire
 I poli della rete
 00006 Il prossimo polo può essere il tuo Requisiti e condizioni per entrare nella rete →
+### I poli aperti
+Ogni polo UNICESD Olympo ha un codice progressivo che lo identifica nella rete: è il punto dove lo studente trova orientamento, iscrizione e assistenza vicino a casa, con gli stessi percorsi e lo stesso metodo del Centro Studi.
+1 / 1.000
+Obiettivo 1000 poli
+0 250 500 750 1.000
+1 polo aperto 999 ancora da aprire · Apri il tuo polo →
 Polo n° 00001
 Attivo
 #### Global Campus Licata
