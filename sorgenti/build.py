@@ -163,6 +163,10 @@ IMAGES = {
     "__IMG_SALERNO_LOC__": "img/voce/ecp-salerno-locandina.webp",
     "__IMG_SALERNO_SEDE__": "img/salerno-lungomare.webp",
     "__IMG_HUMANITAS__": "img/partner/universo-humanitas.webp",
+    # 13 dicembre 2026: Laurea Honoris Causa ISFOA a Calogero Di Carlo
+    "__IMG_HON_DIPLOMA__": "img/voce/honoris-causa-di-carlo-diploma.webp",
+    "__IMG_HON_CONSEGNA__": "img/voce/honoris-causa-di-carlo-consegna.webp",
+    "__IMG_HON_CERIMONIA__": "img/voce/honoris-causa-cerimonia.webp",
     # 23 novembre 2026: Encomio Accademico con lode e resoconto Open Day osteopatia
     "__IMG_VO_ENCOMIO__": "img/voce/encomio-accademico-di-carlo.webp",
     "__IMG_VO_OSTEO_CONVEGNO__": "img/voce/openday-osteopatia-22nov2026-convegno.webp",
@@ -222,6 +226,12 @@ AI_ASSETS = {
     "__CESD_VIDEO_2__": "img/cesd/cesd-video-2.mp4",   # proiezione e conferenza, 1:21
     "__VO_AFEIP_VIDEO__": "img/voce/afeip-20anni-video.mp4",    # convegno AFEIP 20 anni, 31 ottobre 2026, 0:15
     "__VO_AFEIP_VP__": "img/voce/afeip-20anni-video.webp",
+    "__HON_DIPLOMA_VIDEO__": "img/voce/honoris-video-diploma.mp4",      # Di Carlo con il diploma, 0:05
+    "__HON_DIPLOMA_VP__": "img/voce/honoris-video-diploma.webp",
+    "__HON_CERIMONIA_VIDEO__": "img/voce/honoris-video-cerimonia.mp4",  # cerimonia, 0:40
+    "__HON_CERIMONIA_VP__": "img/voce/honoris-video-cerimonia.webp",
+    "__HON_CONSEGNE_VIDEO__": "img/voce/honoris-video-consegne.mp4",    # un'altra consegna, 0:08
+    "__HON_CONSEGNE_VP__": "img/voce/honoris-video-consegne.webp",
     "__PLAT_VIDEO__": "img/ai/plat.mp4",        # b-roll studentessa al laptop, loop di 4s
     "__AULA_VIDEO_1__": "img/aula/lezione-demo-1.mp4",    # demo aula virtuale: Diritto costituzionale, lezione 1 (3:12)
     "__AULA_POSTER_1__": "img/aula/lezione-demo-1.webp",
