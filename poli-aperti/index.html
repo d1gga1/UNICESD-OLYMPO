@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=Outfit:wght@200;300;400;500;600;700;800;900&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=08e80cbe">
+<link rel="stylesheet" href="/assets/css/site.css?v=8966c972">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UNICESD Olympo">
 <meta property="og:locale" content="it_IT">
@@ -56,7 +56,7 @@
     "@type": "ImageObject",
     "url": "https://unicesd-olympo.com/assets/global-campus-licata.webp"
    },
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-13",
    "publisher": {
     "@id": "https://unicesd-olympo.com/#organizzazione"
    }
@@ -313,18 +313,61 @@
          I punti li crea lo script dalle .polo-card qui sotto: ogni scheda ha data-lat, data-lng, data-reg (nome della regione
          come in data-reg dei tracciati), data-tel e data-addr. Per un nuovo polo basta la scheda con questi attributi.
          La sede centrale e' in data-hq. Senza JavaScript la mappa resta nascosta e si vede la griglia di schede. -->
-    <div class="pmap rv" id="pmap" data-view="map"
+    <div class="pmap rv" id="pmap" data-view="illu"
          data-hq='{"name":"Sede centrale UNICESD Olympo","city":"Palermo","reg":"Sicilia","lat":38.1290,"lng":13.3445,"addr":"Via Trabia 1, 90133 Palermo","line":"Sede legale e direzionale &middot; Largo Lituania 11 sede operativa","tel":"+393509651711","href":"#sedi"}'>
       <div class="pm-bar">
         <div class="pm-chips" role="toolbar" aria-label="Vai a una regione"></div>
         <div class="pm-tools">
           <button type="button" class="pm-btn pm-geo" data-pm-geo><span aria-hidden="true">&#10148;</span> Il polo pi&ugrave; vicino a me</button>
           <div class="pm-seg" role="group" aria-label="Vista">
-            <button type="button" data-pm-view="map" aria-pressed="true">Mappa</button>
+            <button type="button" data-pm-view="illu" aria-pressed="true">Illustrata</button>
+            <button type="button" data-pm-view="map" aria-pressed="false">Mappa</button>
             <button type="button" data-pm-view="list" aria-pressed="false">Schede</button>
           </div>
         </div>
       </div>
+      <!-- MAPPA ILLUSTRATA (13 dicembre 2026): citta' e monumenti in IMAP_CITTA (script.html, blocco omonimo); immagine img/ai/italia-illustrata.webp -->
+<div class="imap" id="imap" data-sea="/assets/ai/italia-illustrata-mare.png" aria-label="Mappa illustrata d'Italia con le città e i poli UNICESD Olympo">
+  <div class="im-stage" tabindex="0">
+    <div class="im-grid"></div>
+    <div class="im-cam">
+      <div class="im-world">
+        <img class="im-base" alt="Illustrazione dell'Italia con i monumenti più famosi delle sue città" src="/assets/ai/italia-illustrata.webp" width="1232" height="1695" decoding="async">
+        <div class="im-sea"></div>
+        <canvas class="im-fx" width="616" height="848"></canvas>
+        <div class="im-sun"></div>
+        <div class="im-spot"></div>
+        <div class="im-pins"></div>
+      </div>
+    </div>
+    <canvas class="im-clouds"></canvas>
+    <div class="im-vig"></div>
+    <svg class="im-grain" width="100%" height="100%"><filter id="imN"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#imN)"/></svg>
+    <svg class="im-link"><defs><linearGradient id="imLg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#3aa0ff" stop-opacity=".9"/></linearGradient></defs><path d=""/><circle r="3.5"/></svg>
+
+    <div class="im-ui im-head">
+      <span class="im-eyebrow"><i></i>Italia illustrata</span>
+      <h2>Scopri le città della rete</h2>
+      <p>Passa sopra una città per vedere i suoi monumenti, cliccala per volare fin lì.</p>
+      <div class="im-legend"><span><i></i>Città</span><span><i></i>Polo UNICESD</span></div>
+    </div>
+    <div class="im-ui im-list" role="list"></div>
+    <div class="im-ui im-ctrl">
+      <button type="button" data-z="-1" aria-label="Riduci">−</button>
+      <button type="button" data-z="1" aria-label="Ingrandisci">+</button>
+      <button type="button" data-z="0" aria-label="Tutta Italia">⟲</button>
+      <button type="button" class="tour" data-tour>▶ Tour delle città</button>
+    </div>
+    <div class="im-ui im-hint">Trascina per spostarti · Ctrl/⌘ + rotella per lo zoom</div>
+
+    <article class="im-card" aria-live="polite">
+      <div class="im-thumb"><canvas></canvas><span class="im-reg"></span><button class="im-x" type="button" aria-label="Chiudi">×</button></div>
+      <div class="im-body"></div>
+    </article>
+    <div class="im-toast"></div>
+    <div class="im-intro"><span>UNICESD Olympo · Italia</span></div>
+  </div>
+</div>
       <div class="pm-stage">
         <div class="pm-map" tabindex="0" aria-label="Mappa d'Italia con i poli UNICESD Olympo. Trascina per spostarti, Ctrl e rotella o pizzico per lo zoom, frecce e tasti + e - da tastiera.">
           <svg class="pm-svg" viewBox="0 0 910 1071" preserveAspectRatio="xMidYMid meet" data-proj="6.55,47.15,74.3145,100,10" aria-hidden="true">
@@ -1133,5 +1176,5 @@
 </div>
 
 <script>window.UO_PAGES={"c1": "/corsi-di-laurea/giurisprudenza/", "c2": "/corsi-di-laurea/economia-aziendale/", "c3": "/corsi-di-laurea/scienze-psicologiche/", "c4": "/corsi-di-laurea/scienze-educazione/", "c5": "/corsi-di-laurea/ingegneria-informatica/", "c7": "/corsi-di-laurea/amministratori-di-condominio/", "c6": "/corsi-di-laurea/scienze-motorie/", "m1": "/master-made-in-italy-global-leadership/", "m2": "/master-universitari/management-imprese-turistiche/", "m3": "/master-universitari/didattica-innovazione-digitale/", "m4": "/master-universitari/diritto-impresa-internazionale/", "m5": "/master-universitari/data-analytics-business/", "m6": "/master-universitari/management-sanitario/", "k1": "/certificazioni/informatiche/", "k2": "/certificazioni/linguistiche/", "k3": "/certificazioni/graduatorie-scuola/", "s1": "/corsi-singoli-cfu/", "s2": "/riconoscimento-cfu/", "s3": "/formazione-aziendale/"};</script>
-<script src="/assets/js/site.js?v=633f66f2" defer></script>
+<script src="/assets/js/site.js?v=95fc6a59" defer></script>
 </body></html>

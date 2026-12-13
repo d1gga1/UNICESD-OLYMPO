@@ -153,6 +153,9 @@ IMAGES = {
     "__IMG_VO_AFEIP_BUCALO__": "img/voce/afeip-20anni-bucalo.webp",
     "__IMG_VO_AFEIP_PLATEA__": "img/voce/afeip-20anni-platea.webp",
     "__IMG_VO_AFEIP_SALA__": "img/voce/afeip-20anni-sala.webp",
+    # 13 dicembre 2026: mappa illustrata d'Italia (Poli aperti)
+    "__IMG_ITALIA_ILLU__": "img/ai/italia-illustrata.webp",
+    "__IMG_ITALIA_MARE__": "img/ai/italia-illustrata-mare.png",
     # 7 dicembre 2026: polo di Firenze, CemoForm (polo 00005)
     "__IMG_FIRENZE_LOC__": "img/voce/polo-firenze-locandina.webp",
     "__IMG_FIRENZE_SEDE__": "img/firenze-cemoform.webp",

@@ -2451,3 +2451,256 @@ window.UO_AUTH = window.UO_AUTH || { url: 'https://jalsxmyviroicqrgwvyv.supabase
   else root.classList.add('in');
 })();
 
+
+/* ===== POLI APERTI: mappa illustrata d'Italia (13 dicembre 2026) =====
+   CITTA: x,y = posizione sull'illustrazione (pixel dell'immagine 1232x1695).
+   url = pagina "Vuoi conoscere di più su…": lasciala vuota finché la pagina non esiste (compare l'avviso "in preparazione").
+   polo = se in quella città c'è un polo UNICESD. */
+var IMAP_CITTA=[
+ {id:'milano',n:'Milano',su:'su Milano',reg:'Lombardia',x:440,y:52,tags:['Duomo di Milano','Galleria Vittorio Emanuele II','Castello Sforzesco'],
+  d:'La capitale della moda e della finanza, con il Duomo gotico e le sue guglie a dominare la piazza.',url:''},
+ {id:'firenze',side:'l',n:'Firenze',su:'su Firenze',reg:'Toscana',x:425,y:272,tags:['Cupola del Brunelleschi','Ponte Vecchio','Galleria degli Uffizi'],
+  d:'La culla del Rinascimento: Santa Maria del Fiore, gli Uffizi e i palazzi dei Medici.',url:'',
+  polo:{code:'00005',name:'Firenze · CemoForm',href:'#firenze'}},
+ {id:'pisa',n:'Pisa',su:'su Pisa',reg:'Toscana',x:560,y:318,tags:['Torre pendente','Piazza dei Miracoli','Battistero'],
+  d:'Piazza dei Miracoli, patrimonio UNESCO, con la torre pendente più famosa al mondo.',url:''},
+ {id:'siena',n:'Siena',su:'su Siena',reg:'Toscana',x:742,y:372,tags:['Piazza del Campo','Torre del Mangia','Duomo di Siena'],
+  d:'La città del Palio, raccolta attorno alla conchiglia di Piazza del Campo.',url:''},
+ {id:'roma',n:'Roma',su:'su Roma',reg:'Lazio',x:492,y:462,tags:['Colosseo','Basilica di San Pietro','Fontana di Trevi'],
+  d:'La Città Eterna: quasi tremila anni di storia tra il Colosseo, i Fori Imperiali e San Pietro.',url:''},
+ {id:'napoli',n:'Napoli',su:'su Napoli',reg:'Campania',x:1078,y:650,tags:['Vesuvio','Pompei','Castel dell’Ovo'],
+  d:'Il golfo più famoso del Mediterraneo, il Vesuvio e un centro storico patrimonio UNESCO.',url:''},
+ {id:'salerno',n:'Salerno',su:'su Salerno',reg:'Campania',x:790,y:757,tags:['Costiera Amalfitana','Duomo di San Matteo','Lungomare'],
+  d:'La porta della Costiera Amalfitana, tra il lungomare e il Duomo di San Matteo.',url:'',
+  polo:{code:'00004',name:'Salerno · ECP Universo Humanitas',href:'#salerno'}},
+ {id:'bari',n:'Bari',su:'su Bari',reg:'Puglia',x:1150,y:905,tags:['Basilica di San Nicola','Bari Vecchia','Castello Normanno-Svevo'],
+  d:'Il capoluogo pugliese, tra la Basilica di San Nicola e i vicoli di Bari Vecchia.',url:''},
+ {id:'sardegna',n:'Sardegna',su:'sulla Sardegna',reg:'Sardegna',x:96,y:945,tags:['Costa Smeralda','Su Nuraxi di Barumini','Cagliari'],
+  d:'Mare cristallino, nuraghi millenari e la Costa Smeralda.',url:''},
+ {id:'palermo',side:'l',n:'Palermo',su:'su Palermo',reg:'Sicilia',x:520,y:1325,tags:['Cattedrale','Palazzo dei Normanni','Teatro Massimo'],
+  d:'Arabo-normanna e barocca: la città della Cattedrale, della Cappella Palatina e del Teatro Massimo.',url:'',
+  polo:{code:'HQ',name:'Sede centrale UNICESD Olympo',sub:'Via Trabia 1, Palermo',href:'#sedi'},hq:true},
+ {id:'siracusa',n:'Siracusa',su:'su Siracusa',reg:'Sicilia',x:862,y:1256,tags:['Ortigia','Teatro Greco','Fonte Aretusa'],
+  d:'Ortigia, il Teatro Greco e la Fonte Aretusa: la Grecia antica in Sicilia.',url:''},
+ {id:'agrigento',n:'Agrigento',su:'su Agrigento',reg:'Sicilia',x:796,y:1362,tags:['Valle dei Templi','Tempio della Concordia','Scala dei Turchi'],
+  d:'La Valle dei Templi, uno dei siti greci meglio conservati al mondo.',url:'',
+  polo:{code:'00003',name:'Agrigento · Via Carcino 2',href:'#agrigento'}},
+ {id:'licata',n:'Licata',su:'su Licata',reg:'Sicilia',x:690,y:1452,tags:['Castel Sant’Angelo','Spiaggia di Mollarella','Centro storico'],
+  d:'Città di mare sulla costa meridionale, tra il Castel Sant’Angelo e le spiagge di Mollarella.',url:'',
+  polo:{code:'00001',name:'Global Campus Licata',href:'#licata'}}
+];
+(function(){
+  var root=document.getElementById('imap'); if(!root) return;
+  var $=function(s){return root.querySelector(s)};
+  var C=IMAP_CITTA, W=1232, H=1695, SEA_URL=root.getAttribute('data-sea'); root.style.setProperty('--im-sea','url("'+SEA_URL+'")');
+  var stage=$('.im-stage'), cam=$('.im-cam'), world=$('.im-world'), pinsBox=$('.im-pins'), spot=$('.im-spot'),
+      card=$('.im-card'), body=$('.im-body'), thumb=$('.im-thumb canvas'), regEl=$('.im-reg'), list=$('.im-list'),
+      link=$('.im-link path'), linkDot=$('.im-link circle'), toast=$('.im-toast'), base=$('.im-base'),
+      fx=$('.im-fx'), fxc=fx.getContext('2d'), cl=$('.im-clouds'), clc=cl.getContext('2d'), tourBtn=$('[data-tour]');
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
+  var sw=0,sh=0,s0=1, cur={x:W/2,y:H/2,s:1}, fly=null, sel=-1, mob=false;
+  var tilt={x:0,y:0,tx:0,ty:0}, visible=false, started=false;
+
+  /* ---- punti e elenco ---- */
+  C.forEach(function(c,i){
+    var b=document.createElement('button'); b.type='button';
+    b.className='im-pin'+(c.polo?' polo':'')+(c.hq?' hq':'')+((c.side?c.side==='l':c.x>930)?' l':'');
+    b.style.left=c.x+'px'; b.style.top=c.y+'px'; b.setAttribute('aria-label',c.n+(c.polo?' — '+c.polo.name:''));
+    b.innerHTML='<span class="im-pin-in"><span class="im-in2" style="--d:'+(0.15+i*0.07).toFixed(2)+'s"><span class="im-dot"><i></i><i></i><b></b></span><span class="im-lab"><b>'+esc(c.n)+'</b><small>'+esc(c.tags.slice(0,2).join(' · '))+'</small>'+(c.polo?'<em>'+(c.hq?'SEDE CENTRALE':'POLO '+c.polo.code)+'</em>':'')+'</span></span></span>';
+    b.addEventListener('click',function(e){e.stopPropagation();stopTour();select(i)});
+    pinsBox.appendChild(b); c.el=b;
+    var r=document.createElement('button'); r.type='button'; r.setAttribute('role','listitem'); r.style.setProperty('--d',(0.3+i*0.05).toFixed(2)+'s');
+    r.innerHTML='<u>'+String(i+1).padStart(2,'0')+'</u><b>'+esc(c.n)+'<small>'+esc(c.reg)+'</small></b>'+(c.polo?'<em>'+(c.hq?'SEDE':'POLO')+'</em>':'');
+    r.addEventListener('click',function(){stopTour();select(i)});
+    r.addEventListener('mouseenter',function(){c.el.classList.add('hl')}); r.addEventListener('mouseleave',function(){c.el.classList.remove('hl')});
+    list.appendChild(r); c.row=r;
+  });
+
+  /* ---- camera ---- */
+  function layout(){
+    sw=stage.clientWidth; sh=stage.clientHeight; mob=sw<760;
+    // computer: la mappa riempie lo spazio a destra dell'elenco; si taglia un po' di mare in basso (y 1520-1695) senza città
+    var L=leftPad(); s0=mob?Math.min(sw/W,sh/H)*1.12:Math.min((sw-L-16)/W,sh/1460);
+    var dpr=Math.min(2,window.devicePixelRatio||1); cl.width=sw*dpr; cl.height=sh*dpr; clc.setTransform(dpr,0,0,dpr,0,0);
+    if(!fly&&sel<0) cur=home();
+  }
+  function leftPad(){ return mob?0:(sw>1000?300:0) }
+  function home(){ if(mob) return {x:W/2,y:H/2-22/s0,s:s0}; var cx=leftPad()+(sw-leftPad())/2; return {x:W/2-(cx-sw/2)/s0,y:755,s:s0} }
+  function anchor(){ return mob?{x:sw/2,y:sh*0.3}:{x:sw*(sw>1000?0.36:0.32),y:sh*0.5} }
+  function cityView(c){ var s=Math.min(1.25,Math.max(s0*2.4,0.8)); if(mob) s=Math.min(1.1,s0*2.6); var a=anchor(); return {x:c.x-(a.x-sw/2)/s,y:c.y-(a.y-sh/2)/s,s:s} }
+  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2 }
+  function flyTo(to,dur){
+    if(RM) dur=1; var from={x:cur.x,y:cur.y,s:cur.s};
+    var d=Math.hypot(to.x-from.x,to.y-from.y); fly={f:from,t:to,t0:performance.now(),dur:dur||Math.min(2200,900+d*1.6),k:Math.min(.38,d/1400)};
+  }
+  function clamp(){ cur.x=Math.max(0,Math.min(W,cur.x)); cur.y=Math.max(0,Math.min(H,cur.y)); cur.s=Math.max(s0*0.8,Math.min(2.2,cur.s)) }
+  function apply(){
+    var tx=sw/2-cur.x*cur.s, ty=sh/2-cur.y*cur.s;
+    world.style.transform='translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+cur.s.toFixed(4)+')';
+    world.style.setProperty('--is',(1/cur.s).toFixed(4));
+    cam.style.transform='rotateX('+tilt.y.toFixed(2)+'deg) rotateY('+tilt.x.toFixed(2)+'deg)';
+  }
+  function toScreen(x,y){ return {x:sw/2+(x-cur.x)*cur.s, y:sh/2+(y-cur.y)*cur.s} }
+
+  /* ---- scheda ---- */
+  function select(i){
+    if(i<0){ return close() }
+    var c=C[i]; sel=i; root.classList.add('sel');
+    C.forEach(function(o,j){o.el.classList.toggle('cur',j===i);o.row.classList.toggle('cur',j===i)});
+    spot.style.setProperty('--sx',c.x+'px'); spot.style.setProperty('--sy',c.y+'px'); spot.classList.add('on');
+    flyTo(cityView(c));
+    card.classList.remove('on'); void card.offsetWidth;
+    regEl.textContent=c.reg; drawThumb(c);
+    var polo='';
+    if(c.polo) polo='<a class="im-polo" href="'+esc(c.polo.href)+'"><i>'+(c.hq?'◆':'P')+'</i><span><b>'+(c.hq?'Sede centrale':'Polo UNICESD n° '+esc(c.polo.code))+'</b>'+esc(c.hq?c.polo.sub:c.polo.name)+'</span></a>';
+    body.innerHTML='<h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p><div class="im-tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+polo+
+      '<a class="im-cta" href="'+(c.url?esc(c.url):'#')+'" data-cta>Vuoi conoscere di più '+esc(c.su)+'?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<div class="im-nav"><button type="button" data-prev>← '+esc(C[(i-1+C.length)%C.length].n)+'</button><span>'+(i+1)+' / '+C.length+'</span><button type="button" data-next>'+esc(C[(i+1)%C.length].n)+' →</button></div><div class="im-prog"><i></i></div>';
+    setTimeout(function(){ if(sel===i) card.classList.add('on') }, RM?0:380);
+  }
+  function close(){
+    sel=-1; root.classList.remove('sel'); card.classList.remove('on'); spot.classList.remove('on');
+    C.forEach(function(o){o.el.classList.remove('cur');o.row.classList.remove('cur')}); flyTo(home());
+  }
+  function drawThumb(c){
+    var r=thumb.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(300,r.width||400), h=Math.max(120,r.height||200);
+    thumb.width=w*dpr; thumb.height=h*dpr; var g=thumb.getContext('2d');
+    var vw=380, vh=vw*h/w, sx=Math.max(0,Math.min(W-vw,c.x-vw/2)), sy=Math.max(0,Math.min(H-vh,c.y-vh*0.55));
+    var go=function(){ g.drawImage(base,sx,sy,vw,vh,0,0,thumb.width,thumb.height) };
+    if(base.complete) go(); else base.addEventListener('load',go,{once:true});
+  }
+  card.addEventListener('click',function(e){
+    var t=e.target.closest('button,a'); if(!t) return;
+    if(t.classList.contains('im-x')){ stopTour(); close() }
+    else if(t.hasAttribute('data-prev')){ stopTour(); select((sel-1+C.length)%C.length) }
+    else if(t.hasAttribute('data-next')){ stopTour(); select((sel+1)%C.length) }
+    else if(t.hasAttribute('data-cta') && !C[sel].url){ e.preventDefault(); showToast('La pagina dedicata a '+C[sel].n+' è in preparazione.') }
+  });
+  var tt; function showToast(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on')},2600) }
+
+  /* ---- tour ---- */
+  var tour=null;
+  function startTour(){ root.classList.add('touring'); tourBtn.classList.add('on'); tourBtn.textContent='❚❚ Ferma il tour';
+    var i=sel<0?0:(sel+1)%C.length; select(i); tour={t0:performance.now(),dur:5200} }
+  function stopTour(){ if(!tour) return; tour=null; root.classList.remove('touring'); tourBtn.classList.remove('on'); tourBtn.textContent='▶ Tour delle città' }
+  tourBtn.addEventListener('click',function(){ tour?stopTour():startTour() });
+
+  /* ---- zoom, trascinamento, tastiera ---- */
+  root.querySelectorAll('[data-z]').forEach(function(b){ b.addEventListener('click',function(){
+    stopTour(); var z=+b.getAttribute('data-z');
+    if(z===0){ close(); return }
+    flyTo({x:cur.x,y:cur.y,s:Math.max(s0*0.8,Math.min(2.2,cur.s*(z>0?1.5:1/1.5)))},600);
+  })});
+  var drag=null;
+  stage.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.im-pin,.im-card,.im-ui')) return;
+    drag={x:e.clientX,y:e.clientY,cx:cur.x,cy:cur.y,moved:false,id:e.pointerId};
+  });
+  window.addEventListener('pointermove',function(e){
+    var r=stage.getBoundingClientRect();
+    if(e.target.closest&&e.target.closest('.im-pin,.im-card,.im-ui')||sel>=0){ /* fermo */ }
+    else { tilt.tx=((e.clientX-r.left)/r.width-.5)*1.6; tilt.ty=-((e.clientY-r.top)/r.height-.5)*1.1 }
+    if(!drag) return; var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved && Math.hypot(dx,dy)>5){ drag.moved=true; stage.classList.add('drag'); stopTour(); fly=null; try{stage.setPointerCapture(drag.id)}catch(_){} }
+    if(drag.moved){ cur.x=drag.cx-dx/cur.s; cur.y=drag.cy-dy/cur.s; clamp() }
+  });
+  window.addEventListener('pointerup',function(e){
+    if(!drag) return; var m=drag.moved; drag=null; stage.classList.remove('drag');
+    if(!m && sel>=0 && !e.target.closest('.im-pin,.im-card,.im-ui')) close();
+  });
+  stage.addEventListener('wheel',function(e){
+    if(!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); stopTour(); fly=null;
+    var r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+    var wx=cur.x+(mx-sw/2)/cur.s, wy=cur.y+(my-sh/2)/cur.s;
+    cur.s*=Math.exp(-e.deltaY*0.0025); clamp();
+    cur.x=wx-(mx-sw/2)/cur.s; cur.y=wy-(my-sh/2)/cur.s; clamp();
+  },{passive:false});
+  stage.addEventListener('dblclick',function(e){ if(e.target.closest('.im-card,.im-ui')) return; var r=stage.getBoundingClientRect();
+    flyTo({x:cur.x+(e.clientX-r.left-sw/2)/cur.s,y:cur.y+(e.clientY-r.top-sh/2)/cur.s,s:Math.min(2.2,cur.s*1.8)},700) });
+  stage.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ stopTour(); close() }
+    else if(e.key==='ArrowRight'){ stopTour(); select((sel+1)%C.length); e.preventDefault() }
+    else if(e.key==='ArrowLeft'){ stopTour(); select((sel-1+C.length)%C.length); e.preventDefault() }
+  });
+  stage.addEventListener('pointerleave',function(){ tilt.tx=0; tilt.ty=0 });
+
+  /* ---- riflessi sul mare ---- */
+  var sea=null, SW=308, SH=424, glints=[];
+  (function(){ var im=new Image(); im.onload=function(){ var c=document.createElement('canvas'); c.width=SW; c.height=SH; var g=c.getContext('2d'); g.drawImage(im,0,0,SW,SH);
+      var d; try{ d=g.getImageData(0,0,SW,SH).data }catch(_){ return } var pts=[]; for(var i=0;i<SW*SH;i++) if(d[i*4]>170) pts.push(i); sea=pts };
+    im.src=SEA_URL; })();
+  function glintStep(dt){
+    fxc.clearRect(0,0,616,848); if(!sea||RM) return;
+    while(glints.length<140){ var p=sea[(Math.random()*sea.length)|0]; glints.push({x:(p%SW)*2+Math.random()*2,y:((p/SW)|0)*2+Math.random()*2,t:0,l:.5+Math.random()*1.3,s:.6+Math.random()*1.8}) }
+    fxc.globalCompositeOperation='lighter';
+    for(var i=glints.length-1;i>=0;i--){ var g=glints[i]; g.t+=dt; if(g.t>g.l){glints.splice(i,1);continue}
+      var a=Math.sin(Math.PI*g.t/g.l), r=g.s*(.6+a);
+      fxc.globalAlpha=a*.9; fxc.fillStyle='#fff'; fxc.beginPath(); fxc.arc(g.x,g.y,r*.55,0,6.283); fxc.fill();
+      fxc.globalAlpha=a*.5; fxc.fillRect(g.x-r*2.4,g.y-.25,r*4.8,.5); fxc.fillRect(g.x-.25,g.y-r*1.6,.5,r*3.2);
+    }
+    fxc.globalAlpha=1;
+  }
+
+  /* ---- nuvole ---- */
+  function cloudSprite(seed){
+    var c=document.createElement('canvas'); c.width=520; c.height=260; var g=c.getContext('2d'), R=function(){seed=(seed*9301+49297)%233280;return seed/233280};
+    for(var i=0;i<70;i++){ var x=90+R()*340, y=130+(R()-.5)*90*Math.sin((x-90)/340*Math.PI), r=30+R()*70*Math.sin((x-90)/340*Math.PI+.2);
+      var gr=g.createRadialGradient(x,y-r*.2,0,x,y,r); gr.addColorStop(0,'rgba(255,255,255,.22)'); gr.addColorStop(.6,'rgba(240,246,255,.10)'); gr.addColorStop(1,'rgba(220,232,250,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill() }
+    g.globalCompositeOperation='source-atop'; var sh=g.createLinearGradient(0,60,0,240); sh.addColorStop(0,'rgba(255,255,255,0)'); sh.addColorStop(1,'rgba(120,145,190,.35)'); g.fillStyle=sh; g.fillRect(0,0,520,260);
+    return c;
+  }
+  var sprites=[cloudSprite(7),cloudSprite(31),cloudSprite(77),cloudSprite(123)], clouds=[];
+  for(var k=0;k<11;k++){ var edge=k%2?1:-1; clouds.push({u:edge>0?0.62+Math.random()*0.5:-0.12+Math.random()*0.42,v:Math.random()*1.05-0.05,z:.5+Math.random()*1.1,sp:.004+Math.random()*.008,a:.35+Math.random()*.45,sp_i:k%4}) }
+  var intro=0;
+  function cloudStep(dt){
+    clc.clearRect(0,0,sw,sh); if(RM) return;
+    var zr=cur.s/s0, h=home(), ox=(cur.x-h.x)*cur.s, oy=(cur.y-h.y)*cur.s, selA=sel>=0?.45:1;
+    clouds.forEach(function(c){
+      c.u+=c.sp*dt; if(c.u>1.25) c.u=-0.35;
+      var sc=c.z*(.9+(zr-1)*.35*c.z)*(1+intro*2.4), px=c.u*sw-ox*.25*c.z-tilt.x*6*c.z, py=c.v*sh-oy*.25*c.z+tilt.y*6*c.z;
+      var w=520*sc*(sw/1100), hh=260*sc*(sw/1100);
+      // piu' trasparenti al centro, per non coprire le citta'
+      var dx=(px-sw/2)/sw, center=Math.min(1,Math.abs(dx)*2.6+.15); if(sw>1000&&sel<0&&px<sw*.3) center*=.35;
+      clc.globalAlpha=Math.min(1,c.a*center*selA+intro*.9);
+      clc.drawImage(sprites[c.sp_i],px-w/2+(intro*(px-sw/2)*1.6),py-hh/2+(intro*(py-sh/2)*1.2),w,hh);
+    });
+    if(intro>0){ clc.globalAlpha=intro*.85; clc.fillStyle='#e9f1ff'; clc.fillRect(0,0,sw,sh) }
+    clc.globalAlpha=1;
+  }
+
+  /* ---- ciclo ---- */
+  var last=performance.now(), introT0=0;
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000); last=now;
+    if(visible&&!document.hidden){
+      if(fly){ var t=Math.min(1,(now-fly.t0)/fly.dur), e=ease(t), f=fly.f, to=fly.t;
+        cur.x=f.x+(to.x-f.x)*e; cur.y=f.y+(to.y-f.y)*e; cur.s=Math.exp(Math.log(f.s)+(Math.log(to.s)-Math.log(f.s))*e)*(1-fly.k*Math.sin(Math.PI*e));
+        if(t>=1) fly=null }
+      if(introT0){ var it=(now-introT0)/2600; intro=Math.max(0,1-ease(Math.min(1,it))); if(it>=1) introT0=0 }
+      if(sel>=0){tilt.tx=tilt.ty=0} tilt.x+=(tilt.tx-tilt.x)*.03; tilt.y+=(tilt.ty-tilt.y)*.03; if(RM){tilt.x=tilt.y=0}
+      apply(); glintStep(dt); cloudStep(dt);
+      if(sel>=0 && card.classList.contains('on') && !mob){
+        var p=toScreen(C[sel].x,C[sel].y), cr=card.getBoundingClientRect(), sr=stage.getBoundingClientRect(), ex=cr.left-sr.left, ey=cr.top-sr.top+cr.height*.3;
+        link.setAttribute('d','M'+(p.x+14).toFixed(1)+','+p.y.toFixed(1)+' C'+((p.x+ex)/2).toFixed(1)+','+p.y.toFixed(1)+' '+((p.x+ex)/2).toFixed(1)+','+ey.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1));
+        linkDot.setAttribute('cx',ex); linkDot.setAttribute('cy',ey);
+      }
+      if(tour){ var tp=(now-tour.t0)/tour.dur, bar=root.querySelector('.im-prog i'); if(bar) bar.style.width=Math.min(100,tp*100)+'%';
+        if(tp>=1){ tour.t0=now; select((sel+1)%C.length) } }
+    }
+    requestAnimationFrame(frame);
+  }
+  function begin(){
+    if(started) return; started=true; layout();
+    if(RM){ root.classList.add('ready'); return }
+    cur={x:W/2,y:H*0.18,s:s0*2.1}; flyTo(home(),2800); introT0=performance.now(); intro=1;
+    setTimeout(function(){ root.classList.add('ready') },900);
+  }
+  if('ResizeObserver' in window) new ResizeObserver(function(){ if(!stage.clientWidth) return; layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]) } }).observe(stage);
+  window.addEventListener('resize',function(){ layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]); drawThumb(C[sel]) } });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; if(visible) begin() },{threshold:.25}).observe(stage) }
+  else { visible=true; begin() }
+  layout(); requestAnimationFrame(frame);
+})();
+

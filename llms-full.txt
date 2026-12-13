@@ -4445,8 +4445,16 @@ Obiettivo 1000 poli
 0 250 500 750 1.000
 1 polo aperto 999 ancora da aprire · Apri il tuo polo →
 ➤ Il polo più vicino a me
+Illustrata
 Mappa
 Schede
+Italia illustrata
+### Scopri le città della rete
+Passa sopra una città per vedere i suoi monumenti, cliccala per volare fin lì.
+Città Polo UNICESD
+▶ Tour delle città
+Trascina per spostarti · Ctrl/⌘ + rotella per lo zoom
+UNICESD Olympo · Italia
 Tieni premuto Ctrl ( ⌘ su Mac) e usa la rotella per lo zoom
 Polo aperto Sede centrale Regione da aprire
 I poli della rete
@@ -8499,7 +8507,7 @@ Sintesi: Una laurea conseguita in un'università telematica ha lo stesso valore 
 Guida
 ## La laurea online è valida? Il valore legale spiegato
 È la prima domanda di chi pensa a un'università telematica. La risposta breve è sì: ecco perché, cosa dice la legge e come verificare che il corso scelto sia riconosciuto.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### La risposta breve
 Sì. Le università telematiche riconosciute dal Ministero dell'Università e della Ricerca (MUR) rilasciano titoli con lo stesso valore legale di quelli delle università tradizionali: stessa classe di laurea, stessi crediti, stessa validità per concorsi pubblici, albi professionali, abilitazioni e prosecuzione degli studi.
 Sul diploma di laurea non c'è scritto «online»: c'è il nome del corso, la classe di laurea (per esempio L-24 o LMG-01) e l'ateneo che lo rilascia.
@@ -8520,7 +8528,7 @@ Posso proseguire con una magistrale in un ateneo tradizionale? Sì, se rispetti 
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8563,7 +8571,7 @@ Sintesi: Come si sostengono gli esami in un'università telematica: prenotazione
 Guida
 ## Esami all'università online: come funzionano
 Le lezioni sono online, gli esami no: si sostengono in presenza, con appelli distribuiti durante tutto l'anno. Ecco come funziona, passo per passo.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Lezioni online, esami in sede
 Nelle università telematiche riconosciute la didattica si segue sulla piattaforma (videolezioni, dispense, test di autovalutazione), mentre gli esami di profitto si svolgono in presenza , nelle sedi d'esame dell'ateneo o in quelle convenzionate. È una garanzia per il valore del titolo.
 Per chi vive in Sicilia occidentale la sede di Palermo è il riferimento principale; al momento dell'iscrizione ti indichiamo la sede più vicina.
@@ -8584,7 +8592,7 @@ Se rifiuto un voto, quando posso ripetere l'esame? Al primo appello utile previs
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8627,7 +8635,7 @@ Sintesi: Come prendere la laurea lavorando: università online, permessi per gli
 Guida
 ## Laurearsi lavorando: si può, ecco come
 Più della metà dei nostri studenti lavora. Ecco gli strumenti, i diritti e il metodo che rendono possibile la laurea senza lasciare il lavoro.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Perché l'università online è pensata per chi lavora
 - Lezioni sempre disponibili : si studia la sera, nel weekend, in pausa pranzo, dal telefono.
 - Appelli durante tutto l'anno : gli esami si incastrano tra ferie e scadenze di lavoro.
@@ -8651,7 +8659,7 @@ Quanto tempo ci vuole per laurearsi lavorando? Con un buon riconoscimento dei cr
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8694,7 +8702,7 @@ Sintesi: CFU, crediti formativi universitari: quante ore valgono, quanti ne serv
 Guida
 ## Cosa sono i CFU: i crediti universitari spiegati
 I CFU sono la «moneta» dell'università: misurano il lavoro dello studente e decidono quando ti laurei. Ecco come funzionano.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### La definizione
 Il Credito Formativo Universitario (CFU) misura l'impegno richiesto allo studente. Secondo il decreto ministeriale 270/2004, 1 CFU corrisponde a 25 ore di lavoro complessivo : lezioni, studio individuale, esercitazioni, tirocini. Un anno di studio a tempo pieno vale convenzionalmente 60 CFU .
 I CFU sono compatibili con il sistema europeo ECTS: questo facilita il riconoscimento degli studi tra Paesi diversi.
@@ -8718,7 +8726,7 @@ I CFU dei master valgono per la laurea? In alcuni casi si possono riconoscere: d
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8761,7 +8769,7 @@ Sintesi: Le differenze tra laurea triennale, magistrale e magistrale a ciclo uni
 Guida
 ## Triennale, magistrale o ciclo unico? Le differenze
 Il sistema universitario italiano ha due livelli più un'eccezione. Capire come sono collegati aiuta a scegliere il percorso giusto fin dall'inizio.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Il sistema «3+2»
 Dalla riforma del 1999 (poi DM 270/2004) l'università italiana è organizzata in due cicli: la laurea triennale (primo livello, 180 CFU) e la laurea magistrale (secondo livello, 120 CFU). Per alcune professioni esiste un percorso unico, la magistrale a ciclo unico di cinque o sei anni.
 ### A confronto
@@ -8787,7 +8795,7 @@ Che cos'è la «laurea vecchio ordinamento»? È la laurea quadriennale o quinqu
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8830,7 +8838,7 @@ Sintesi: Master universitario di primo e secondo livello: requisiti, durata, 60 
 Guida
 ## Master di I e II livello: differenze e utilità
 Non tutti i «master» sono uguali. Ecco che cosa distingue un master universitario di primo livello da uno di secondo, e da un master privato.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Che cos'è un master universitario
 Il master universitario è un corso di specializzazione post laurea rilasciato da un'università, con almeno 60 CFU e 1.500 ore di impegno, di norma in un anno. È disciplinato dal DM 270/2004 e si distingue in base al titolo richiesto per l'accesso.
 ### Primo e secondo livello
@@ -8855,7 +8863,7 @@ Il master online vale come quello in presenza? Sì, se rilasciato da un ateneo r
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8898,7 +8906,7 @@ Sintesi: Da che cosa dipende il costo di una laurea online, come si paga a rate,
 Guida
 ## Quanto costa l'università online? Rette, rate e detrazioni
 Il costo di una laurea online non è un numero unico: dipende da corso, crediti riconosciuti e convenzioni. Ecco da che cosa dipende e come alleggerirlo.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Da che cosa dipende il costo
 - Il corso e l'ateneo : ogni università fissa le proprie rette annuali.
 - I crediti riconosciuti : più esami ti vengono convalidati, meno anni paghi.
@@ -8922,7 +8930,7 @@ L'azienda può pagarmi il corso? Sì, e in alcuni casi la formazione è finanzia
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -8965,7 +8973,7 @@ Sintesi: Che cosa prevede l'articolo 4 dell'AI Act sull'alfabetizzazione in mate
 Guida
 ## AI Act: l'obbligo di alfabetizzazione sull'IA
 Se in azienda qualcuno usa ChatGPT, un assistente AI o un software con funzioni di intelligenza artificiale, il Regolamento europeo ti riguarda già. Ecco cosa prevede l'articolo 4.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Che cos'è l'AI Act
 Il Regolamento (UE) 2024/1689 , detto AI Act, è la legge europea sull'intelligenza artificiale. È entrato in vigore il 1° agosto 2024 e si applica per gradi: classifica i sistemi di IA in base al rischio, vieta alcune pratiche e impone obblighi a chi sviluppa i sistemi (provider) e a chi li usa in ambito professionale (deployer).
 ### L'articolo 4: AI literacy
@@ -8993,7 +9001,7 @@ Che cosa rischia chi non si adegua? Il Regolamento prevede sanzioni per le diver
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -9036,7 +9044,7 @@ Sintesi: Come scegliere il corso di laurea: interessi, sbocchi professionali, al
 Guida
 ## Come scegliere il corso di laurea giusto per te
 Ventisei corsi di laurea e settantanove indirizzi sono tanti. Ecco il metodo che usiamo nei colloqui di orientamento per arrivare alla scelta giusta.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### 1. Parti dal lavoro che vuoi fare
 Prima di guardare il nome del corso, chiediti quale lavoro vuoi fare tra cinque anni. Alcune professioni richiedono una laurea precisa: avvocato ( Giurisprudenza ), psicologo ( Psicologia LM-51 ), ingegnere, pedagogista. Altre accettano lauree diverse.
 ### 2. Controlla se serve la magistrale
@@ -9056,7 +9064,7 @@ Posso fare un colloquio prima di decidere? Sì, il colloquio di orientamento è 
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -9099,7 +9107,7 @@ Sintesi: Come si riconosce in Italia una laurea in medicina, odontoiatria, infer
 Guida
 ## Laurea sanitaria all'estero: il riconoscimento in Italia
 Studiare medicina in Spagna o in Romania ha senso solo se poi puoi lavorare in Italia. Ecco come funziona il riconoscimento del titolo, professione per professione.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Il principio: la direttiva europea
 Il riconoscimento delle qualifiche professionali tra Paesi dell'Unione europea è regolato dalla direttiva 2005/36/CE , recepita in Italia con il decreto legislativo 206/2007. Per alcune professioni sanitarie, dette «settoriali», la formazione minima è armonizzata in tutta Europa e il riconoscimento è automatico .
 ### Professione per professione
@@ -9125,7 +9133,7 @@ Chi mi aiuta con la pratica? Il nostro partner Study with Athena segue il ricono
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
@@ -9168,7 +9176,7 @@ Sintesi: Le parole dell'università spiegate semplici: CFU, classe di laurea, SS
 Guida
 ## Il glossario dell'università
 Classe, SSD, propedeuticità, requisiti curricolari: l'università ha un suo linguaggio. Eccolo tradotto in parole semplici.
-Guida a cura della redazione di UNICESD Olympo · aggiornata al 07/12/2026
+Guida a cura della redazione di UNICESD Olympo · aggiornata al 12/12/2026
 ### Le parole del percorso
 Termine Che cosa significa
 Ateneo L'università che eroga il corso e rilascia il titolo.
@@ -9197,7 +9205,7 @@ Che cosa vuol dire «vecchio ordinamento»? Le lauree precedenti alla riforma de
 ### In sintesi
 Tipo Guida
 Tempo di lettura 3 minuti
-Aggiornata 07/12/2026
+Aggiornata 12/12/2026
 Dubbi? Orientamento gratuito
 Richiedi informazioni
 +39 350 965 1711
