@@ -2454,46 +2454,46 @@ window.UO_AUTH = window.UO_AUTH || { url: 'https://jalsxmyviroicqrgwvyv.supabase
 
 
 /* ===== POLI APERTI: mappa illustrata d'Italia (13 dicembre 2026) =====
-   CITTA: x,y = posizione sull'illustrazione (pixel dell'immagine 1232x1695).
+   CITTA: x,y = posizione sull'illustrazione (pixel dell'immagine 1122x1402).
    url = pagina "Vuoi conoscere di più su…": lasciala vuota finché la pagina non esiste (compare l'avviso "in preparazione").
    polo = se in quella città c'è un polo UNICESD. */
 var IMAP_CITTA=[
- {id:'milano',n:'Milano',su:'su Milano',reg:'Lombardia',x:440,y:52,tags:['Duomo di Milano','Galleria Vittorio Emanuele II','Castello Sforzesco'],
+ {id:'milano',n:'Milano',su:'su Milano',reg:'Lombardia',x:420,y:362,tags:['Duomo di Milano','Galleria Vittorio Emanuele II','Castello Sforzesco'],
   d:'La capitale della moda e della finanza, con il Duomo gotico e le sue guglie a dominare la piazza.',url:''},
- {id:'firenze',side:'l',n:'Firenze',su:'su Firenze',reg:'Toscana',x:425,y:272,tags:['Cupola del Brunelleschi','Ponte Vecchio','Galleria degli Uffizi'],
+ {id:'firenze',side:'l',n:'Firenze',su:'su Firenze',reg:'Toscana',x:412,y:472,tags:['Cupola del Brunelleschi','Ponte Vecchio','Galleria degli Uffizi'],
   d:'La culla del Rinascimento: Santa Maria del Fiore, gli Uffizi e i palazzi dei Medici.',url:'',
   polo:{code:'00005',name:'Firenze · CemoForm',href:'#firenze'}},
- {id:'pisa',n:'Pisa',su:'su Pisa',reg:'Toscana',x:560,y:318,tags:['Torre pendente','Piazza dei Miracoli','Battistero'],
+ {id:'pisa',n:'Pisa',su:'su Pisa',reg:'Toscana',x:483,y:492,tags:['Torre pendente','Piazza dei Miracoli','Battistero'],
   d:'Piazza dei Miracoli, patrimonio UNESCO, con la torre pendente più famosa al mondo.',url:''},
- {id:'siena',n:'Siena',su:'su Siena',reg:'Toscana',x:742,y:372,tags:['Piazza del Campo','Torre del Mangia','Duomo di Siena'],
+ {id:'siena',n:'Siena',su:'su Siena',reg:'Toscana',x:575,y:522,tags:['Piazza del Campo','Torre del Mangia','Duomo di Siena'],
   d:'La città del Palio, raccolta attorno alla conchiglia di Piazza del Campo.',url:''},
- {id:'roma',n:'Roma',su:'su Roma',reg:'Lazio',x:492,y:462,tags:['Colosseo','Basilica di San Pietro','Fontana di Trevi'],
+ {id:'roma',n:'Roma',su:'su Roma',reg:'Lazio',x:446,y:570,tags:['Colosseo','Basilica di San Pietro','Fontana di Trevi'],
   d:'La Città Eterna: quasi tremila anni di storia tra il Colosseo, i Fori Imperiali e San Pietro.',url:''},
- {id:'napoli',n:'Napoli',su:'su Napoli',reg:'Campania',x:1078,y:650,tags:['Vesuvio','Pompei','Castel dell’Ovo'],
+ {id:'napoli',n:'Napoli',su:'su Napoli',reg:'Campania',x:788,y:655,tags:['Vesuvio','Pompei','Castel dell’Ovo'],
   d:'Il golfo più famoso del Mediterraneo, il Vesuvio e un centro storico patrimonio UNESCO.',url:''},
- {id:'salerno',n:'Salerno',su:'su Salerno',reg:'Campania',x:790,y:757,tags:['Costiera Amalfitana','Duomo di San Matteo','Lungomare'],
+ {id:'salerno',n:'Salerno',su:'su Salerno',reg:'Campania',x:616,y:722,tags:['Costiera Amalfitana','Duomo di San Matteo','Lungomare'],
   d:'La porta della Costiera Amalfitana, tra il lungomare e il Duomo di San Matteo.',url:'',
   polo:{code:'00004',name:'Salerno · ECP Universo Humanitas',href:'#salerno'}},
- {id:'bari',n:'Bari',su:'su Bari',reg:'Puglia',x:1150,y:905,tags:['Basilica di San Nicola','Bari Vecchia','Castello Normanno-Svevo'],
+ {id:'bari',n:'Bari',su:'su Bari',reg:'Puglia',x:895,y:738,tags:['Basilica di San Nicola','Bari Vecchia','Castello Normanno-Svevo'],
   d:'Il capoluogo pugliese, tra la Basilica di San Nicola e i vicoli di Bari Vecchia.',url:''},
- {id:'sardegna',n:'Sardegna',su:'sulla Sardegna',reg:'Sardegna',x:96,y:945,tags:['Costa Smeralda','Su Nuraxi di Barumini','Cagliari'],
+ {id:'sardegna',n:'Sardegna',su:'sulla Sardegna',reg:'Sardegna',x:200,y:800,tags:['Costa Smeralda','Su Nuraxi di Barumini','Cagliari'],
   d:'Mare cristallino, nuraghi millenari e la Costa Smeralda.',url:''},
- {id:'palermo',side:'l',n:'Palermo',su:'su Palermo',reg:'Sicilia',x:520,y:1325,tags:['Cattedrale','Palazzo dei Normanni','Teatro Massimo'],
+ {id:'palermo',side:'l',n:'Palermo',su:'su Palermo',reg:'Sicilia',x:500,y:1010,tags:['Cattedrale','Palazzo dei Normanni','Teatro Massimo'],
   d:'Arabo-normanna e barocca: la città della Cattedrale, della Cappella Palatina e del Teatro Massimo.',url:'',
   polo:{code:'HQ',name:'Sede centrale UNICESD Olympo',sub:'Via Trabia 1, Palermo',href:'#sedi'},hq:true},
- {id:'siracusa',n:'Siracusa',su:'su Siracusa',reg:'Sicilia',x:862,y:1256,tags:['Ortigia','Teatro Greco','Fonte Aretusa'],
+ {id:'siracusa',n:'Siracusa',su:'su Siracusa',reg:'Sicilia',x:690,y:962,tags:['Ortigia','Teatro Greco','Fonte Aretusa'],
   d:'Ortigia, il Teatro Greco e la Fonte Aretusa: la Grecia antica in Sicilia.',url:''},
- {id:'agrigento',n:'Agrigento',su:'su Agrigento',reg:'Sicilia',x:796,y:1362,tags:['Valle dei Templi','Tempio della Concordia','Scala dei Turchi'],
+ {id:'agrigento',n:'Agrigento',su:'su Agrigento',reg:'Sicilia',x:612,y:1022,tags:['Valle dei Templi','Tempio della Concordia','Scala dei Turchi'],
   d:'La Valle dei Templi, uno dei siti greci meglio conservati al mondo.',url:'',
   polo:{code:'00003',name:'Agrigento · Via Carcino 2',href:'#agrigento'}},
- {id:'licata',n:'Licata',su:'su Licata',reg:'Sicilia',x:690,y:1452,tags:['Castel Sant’Angelo','Spiaggia di Mollarella','Centro storico'],
+ {id:'licata',n:'Licata',su:'su Licata',reg:'Sicilia',x:640,y:1138,tags:['Castel Sant’Angelo','Spiaggia di Mollarella','Centro storico'],
   d:'Città di mare sulla costa meridionale, tra il Castel Sant’Angelo e le spiagge di Mollarella.',url:'',
   polo:{code:'00001',name:'Global Campus Licata',href:'#licata'}}
 ];
 (function(){
   var root=document.getElementById('imap'); if(!root) return;
   var $=function(s){return root.querySelector(s)};
-  var C=IMAP_CITTA, W=1232, H=1695, SEA_URL=root.getAttribute('data-sea'); root.style.setProperty('--im-sea','url("'+SEA_URL+'")');
+  var C=IMAP_CITTA, W=1122, H=1402, SEA_URL=root.getAttribute('data-sea'); root.style.setProperty('--im-sea','url("'+SEA_URL+'")');
   var stage=$('.im-stage'), cam=$('.im-cam'), world=$('.im-world'), pinsBox=$('.im-pins'), spot=$('.im-spot'),
       card=$('.im-card'), body=$('.im-body'), thumb=$('.im-thumb canvas'), regEl=$('.im-reg'), list=$('.im-list'),
       link=$('.im-link path'), linkDot=$('.im-link circle'), toast=$('.im-toast'), base=$('.im-base'),
@@ -2521,21 +2521,21 @@ var IMAP_CITTA=[
   /* ---- camera ---- */
   function layout(){
     sw=stage.clientWidth; sh=stage.clientHeight; mob=sw<760;
-    // computer: la mappa riempie lo spazio a destra dell'elenco; si taglia un po' di mare in basso (y 1520-1695) senza città
-    var L=leftPad(); s0=mob?Math.min(sw/W,sh/H)*1.12:Math.min((sw-L-16)/W,sh/1450);
+    // computer: la mappa riempie lo spazio a destra dell'elenco; il cielo in alto e il mare in basso restano fuori
+    var L=leftPad(); s0=mob?Math.min(sw/860,sh/820):Math.min((sw-L-16)/W,sh/910);
     var dpr=Math.min(2,window.devicePixelRatio||1); cl.width=sw*dpr; cl.height=sh*dpr; clc.setTransform(dpr,0,0,dpr,0,0);
     if(!fly&&sel<0) cur=home();
   }
   function leftPad(){ return mob?0:(sw>1000?300:0) }
-  function home(){ if(mob) return {x:W/2,y:H/2-22/s0,s:s0}; var cx=leftPad()+(sw-leftPad())/2; return {x:W/2-(cx-sw/2)/s0,y:755,s:s0} }
+  function home(){ if(mob) return {x:585,y:742,s:s0}; var cx=leftPad()+(sw-leftPad())/2; return {x:W/2-(cx-sw/2)/s0,y:742,s:s0} }
   function anchor(){ return mob?{x:sw/2,y:sh*0.3}:{x:sw*(sw>1000?0.36:0.32),y:sh*0.5} }
-  function cityView(c){ var s=Math.min(1.25,Math.max(s0*2.4,0.8)); if(mob) s=Math.min(1.1,s0*2.6); var a=anchor(); return {x:c.x-(a.x-sw/2)/s,y:c.y-(a.y-sh/2)/s,s:s} }
+  function cityView(c){ var s=Math.min(1.75,Math.max(s0*1.9,1)); if(mob) s=Math.min(1.4,s0*2.8); var a=anchor(); return {x:c.x-(a.x-sw/2)/s,y:c.y-(a.y-sh/2)/s,s:s} }
   function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2 }
   function flyTo(to,dur){
     if(RM) dur=1; var from={x:cur.x,y:cur.y,s:cur.s};
     var d=Math.hypot(to.x-from.x,to.y-from.y); fly={f:from,t:to,t0:performance.now(),dur:dur||Math.min(2200,900+d*1.6),k:Math.min(.38,d/1400)};
   }
-  function clamp(){ cur.x=Math.max(0,Math.min(W,cur.x)); cur.y=Math.max(0,Math.min(H,cur.y)); cur.s=Math.max(s0*0.8,Math.min(2.2,cur.s)) }
+  function clamp(){ cur.x=Math.max(0,Math.min(W,cur.x)); cur.y=Math.max(0,Math.min(H,cur.y)); cur.s=Math.max(s0*0.8,Math.min(2.6,cur.s)) }
   function apply(){
     var tx=sw/2-cur.x*cur.s, ty=sh/2-cur.y*cur.s;
     world.style.transform='translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+cur.s.toFixed(4)+')';
@@ -2567,7 +2567,7 @@ var IMAP_CITTA=[
   function drawThumb(c){
     var r=thumb.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(300,r.width||400), h=Math.max(120,r.height||200);
     thumb.width=w*dpr; thumb.height=h*dpr; var g=thumb.getContext('2d');
-    var vw=380, vh=vw*h/w, sx=Math.max(0,Math.min(W-vw,c.x-vw/2)), sy=Math.max(0,Math.min(H-vh,c.y-vh*0.55));
+    var vw=290, vh=vw*h/w, sx=Math.max(0,Math.min(W-vw,c.x-vw/2)), sy=Math.max(0,Math.min(H-vh,c.y-vh*0.55));
     var go=function(){ g.drawImage(base,sx,sy,vw,vh,0,0,thumb.width,thumb.height) };
     if(base.complete) go(); else base.addEventListener('load',go,{once:true});
   }
@@ -2591,7 +2591,7 @@ var IMAP_CITTA=[
   root.querySelectorAll('[data-z]').forEach(function(b){ b.addEventListener('click',function(){
     stopTour(); var z=+b.getAttribute('data-z');
     if(z===0){ close(); return }
-    flyTo({x:cur.x,y:cur.y,s:Math.max(s0*0.8,Math.min(2.2,cur.s*(z>0?1.5:1/1.5)))},600);
+    flyTo({x:cur.x,y:cur.y,s:Math.max(s0*0.8,Math.min(2.6,cur.s*(z>0?1.5:1/1.5)))},600);
   })});
   var drag=null;
   stage.addEventListener('pointerdown',function(e){
@@ -2618,7 +2618,7 @@ var IMAP_CITTA=[
     cur.x=wx-(mx-sw/2)/cur.s; cur.y=wy-(my-sh/2)/cur.s; clamp();
   },{passive:false});
   stage.addEventListener('dblclick',function(e){ if(e.target.closest('.im-card,.im-ui')) return; var r=stage.getBoundingClientRect();
-    flyTo({x:cur.x+(e.clientX-r.left-sw/2)/cur.s,y:cur.y+(e.clientY-r.top-sh/2)/cur.s,s:Math.min(2.2,cur.s*1.8)},700) });
+    flyTo({x:cur.x+(e.clientX-r.left-sw/2)/cur.s,y:cur.y+(e.clientY-r.top-sh/2)/cur.s,s:Math.min(2.6,cur.s*1.8)},700) });
   stage.addEventListener('keydown',function(e){
     if(e.key==='Escape'){ stopTour(); close() }
     else if(e.key==='ArrowRight'){ stopTour(); select((sel+1)%C.length); e.preventDefault() }
@@ -2627,12 +2627,12 @@ var IMAP_CITTA=[
   stage.addEventListener('pointerleave',function(){ tilt.tx=0; tilt.ty=0 });
 
   /* ---- riflessi sul mare ---- */
-  var sea=null, SW=308, SH=424, glints=[];
+  var sea=null, SW=280, SH=350, glints=[];
   (function(){ var im=new Image(); im.onload=function(){ var c=document.createElement('canvas'); c.width=SW; c.height=SH; var g=c.getContext('2d'); g.drawImage(im,0,0,SW,SH);
       var d; try{ d=g.getImageData(0,0,SW,SH).data }catch(_){ return } var pts=[]; for(var i=0;i<SW*SH;i++) if(d[i*4]>170) pts.push(i); sea=pts };
     im.src=SEA_URL; })();
   function glintStep(dt){
-    fxc.clearRect(0,0,616,848); if(!sea||RM) return;
+    fxc.clearRect(0,0,561,701); if(!sea||RM) return;
     while(glints.length<140){ var p=sea[(Math.random()*sea.length)|0]; glints.push({x:(p%SW)*2+Math.random()*2,y:((p/SW)|0)*2+Math.random()*2,t:0,l:.5+Math.random()*1.3,s:.6+Math.random()*1.8}) }
     fxc.globalCompositeOperation='lighter';
     for(var i=glints.length-1;i>=0;i--){ var g=glints[i]; g.t+=dt; if(g.t>g.l){glints.splice(i,1);continue}
@@ -2663,7 +2663,7 @@ var IMAP_CITTA=[
       var sc=c.z*(.9+(zr-1)*.35*c.z)*(1+intro*2.4), px=c.u*sw-ox*.25*c.z-tilt.x*6*c.z, py=c.v*sh-oy*.25*c.z+tilt.y*6*c.z;
       var w=520*sc*(sw/1100), hh=260*sc*(sw/1100);
       // piu' trasparenti al centro, per non coprire le citta'
-      var dx=(px-sw/2)/sw, center=Math.min(1,Math.abs(dx)*2.6+.15); if(sw>1000&&sel<0&&px<sw*.3) center*=.35;
+      var dx=(px-sw/2)/sw, center=Math.min(1,Math.abs(dx)*2.6+.15); if(sw>1000&&sel<0&&px<sw*.3) center*=.35; if(mob) center*=.4;
       clc.globalAlpha=Math.min(1,c.a*center*selA+intro*.9);
       clc.drawImage(sprites[c.sp_i],px-w/2+(intro*(px-sw/2)*1.6),py-hh/2+(intro*(py-sh/2)*1.2),w,hh);
     });
@@ -2695,7 +2695,7 @@ var IMAP_CITTA=[
   function begin(){
     if(started) return; started=true; layout();
     if(RM){ root.classList.add('ready'); return }
-    cur={x:W/2,y:H*0.18,s:s0*2.1}; flyTo(home(),2800); introT0=performance.now(); intro=1;
+    cur={x:W/2,y:H*0.24,s:s0*2.1}; flyTo(home(),2800); introT0=performance.now(); intro=1;
     setTimeout(function(){ root.classList.add('ready') },900);
   }
   if('ResizeObserver' in window) new ResizeObserver(function(){ if(!stage.clientWidth) return; layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]) } }).observe(stage);

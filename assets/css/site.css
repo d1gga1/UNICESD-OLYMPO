@@ -2564,14 +2564,13 @@ body.rv-lock{overflow:hidden}
   background-image:linear-gradient(rgba(140,190,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,255,.18) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
 .im-cam{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.im-world{position:absolute;left:0;top:0;width:1232px;height:1695px;transform-origin:0 0;will-change:transform}
+.im-world{position:absolute;left:0;top:0;width:1122px;height:1402px;transform-origin:0 0;will-change:transform}
 .im-ocean{position:absolute;left:-1500px;right:-1500px;top:-700px;bottom:-700px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(120,160,220,.30) 0,rgba(120,160,220,0) 30%),
-   radial-gradient(ellipse 34% 48% at 50% 50%,#003b80 0%,#01336f 40%,#032a5e 70%,#04204a 100%)}
-.im-ocean::before{content:"";position:absolute;inset:0;opacity:.55;
+  background:linear-gradient(180deg,#024aa6 0%,#0459bd 25%,#2a8cec 30.7%,#a0c7f7 34.3%,#4a8ad6 36.8%,#0d5fb0 41%,#023f85 53.5%,#002f6c 64.2%,#01285c 75%,#011d45 100%)}
+.im-ocean::before{content:"";position:absolute;left:0;right:0;top:36%;bottom:0;opacity:.55;
   background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(160,220,255,.07) 26px,transparent 34px),repeating-linear-gradient(65deg,transparent 0 40px,rgba(120,200,255,.05) 46px,transparent 58px);
   background-size:400px 400px,520px 520px;animation:imSea 16s linear infinite}
-.im-ocean::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+.im-ocean::after{content:"";position:absolute;left:0;right:0;top:37%;bottom:0;mix-blend-mode:screen;
   background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px);
   background-size:173px 149px,97px 131px;background-position:0 0,40px 70px;animation:imTwinkle 3.4s ease-in-out infinite alternate;opacity:.5}
 @keyframes imTwinkle{0%{opacity:.15;background-position:0 0,40px 70px}100%{opacity:.6;background-position:6px 3px,34px 74px}}
@@ -2592,7 +2591,7 @@ body.rv-lock{overflow:hidden}
 @keyframes imSweep{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
 .im-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .im-spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;
-  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(3,12,32,0) 0,rgba(3,12,32,0) 140px,rgba(3,12,32,.62) 380px)}
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(3,12,32,0) 0,rgba(3,12,32,0) 105px,rgba(3,12,32,.62) 290px)}
 .im-spot.on{opacity:1}
 .im-clouds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .im-scrim{position:absolute;left:0;top:0;bottom:0;width:min(520px,40%);pointer-events:none;background:linear-gradient(90deg,rgba(3,14,36,.88) 0,rgba(3,14,36,.6) 55%,rgba(3,14,36,0) 100%);transition:opacity .6s}
@@ -2753,6 +2752,10 @@ body.rv-lock{overflow:hidden}
   .im-body h3{font-size:28px}
   .im-body p{font-size:13.5px;margin-bottom:10px}
   .im-link{display:none}
+  .im-lab em{display:none}
+  .im-lab{padding:4px 8px}
+  .im-lab b{font-size:11.5px}
+  .im-dot{transform:scale(.85)}
   .im-ctrl{bottom:12px}
   .im-head h2{display:none}
   .im-head{top:14px}
