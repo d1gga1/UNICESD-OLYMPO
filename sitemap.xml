@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://unicesd-olympo.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -1030,7 +1030,7 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/poli-aperti/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1048,22 +1048,6 @@
     <image:image>
       <image:loc>https://unicesd-olympo.com/assets/firenze-cemoform.webp</image:loc>
       <image:title>L&#x27;ingresso del polo di studio CemoForm in Via Gordigiani 38c a Firenze, polo UNICESD Olympo 00005</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/global-campus-licata.webp</image:loc>
-      <image:title>Locandina di Global Campus Licata, affiliata alla rete UNICESD Olympo</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/agrigento-capimed-locandina.webp</image:loc>
-      <image:title>Locandina: nuova sede di Agrigento in Via Carcino 2, UNICESD Olympo con Capimed Servizi, eCampus, Università Link, Janus e OrientaCampus</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/voce/ecp-salerno-locandina.webp</image:loc>
-      <image:title>Locandina: ECP Universo Humanitas Salerno in collaborazione con UNICESD Olympo. Corsi di laurea, master e post laurea, certificazioni linguistiche e informatiche, orientamento e iscrizioni universitarie. Via Lungomare Colombo 128/A, Salerno</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://unicesd-olympo.com/assets/voce/polo-firenze-locandina.webp</image:loc>
-      <image:title>Locandina: Polo di studio CemoForm, e-Campus Università, con UNICESD Olympo. Via Gordigiani 38c, Firenze. Orientamento universitario, formazione e-learning, certificazioni, percorsi professionalizzanti</image:title>
     </image:image>
   </url>
   <url>
@@ -1436,7 +1420,7 @@
   </url>
   <url>
     <loc>https://unicesd-olympo.com/firenze/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

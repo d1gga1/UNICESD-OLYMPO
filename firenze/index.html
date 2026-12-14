@@ -2824,6 +2824,116 @@ body.rv-lock{overflow:hidden}
 @media (max-width:760px){.pmap[data-view="illu"] .pm-chips{display:none}}
 
 
+/* ===== POLI APERTI: mappa illustrata piu' fluida + richiesta del polo per regione (14 dicembre 2026) =====
+   Fluidita': niente backdrop-filter sopra la mappa che si muove, niente animazioni che ridipingono superfici grandi
+   (mare, riflessi, grana); restano solo animazioni di trasformazione e opacita', che fa la scheda video. */
+.im-stage{contain:layout paint}
+.im-grain{display:none}
+.im-ocean::before,.im-sea{animation:none}
+.im-ocean::after{animation:none;mix-blend-mode:normal;opacity:.3}
+.im-sun{animation:none;background:none;overflow:hidden}
+.im-sun::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(105deg,transparent 15%,rgba(255,240,210,.55) 50%,transparent 85%);
+  transform:translate3d(-100%,0,0);animation:imSweep2 9s ease-in-out infinite;will-change:transform}
+@keyframes imSweep2{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(190%,0,0)}}
+.im-lab{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,20,50,.88)}
+.im-ctrl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,20,50,.88)}
+.im-thumb .im-x,.im-thumb .im-reg{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,18,44,.75)}
+.im-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(14,40,92,.97),rgba(5,18,44,.98));
+  display:flex;flex-direction:column;max-height:calc(100% - 36px)}
+.im-thumb{flex:none;height:150px}
+.im-body{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(160,200,255,.25) transparent}
+.im-prog i{width:100%;transform:scaleX(0);transform-origin:0 50%}
+.im-pin .im-in2{will-change:transform}
+.imap.rsel .im-pin.inreg{opacity:1}
+
+/* scheda del polo dentro la scheda della citta' */
+.im-pbox{margin-bottom:14px;border-radius:16px;border:1px solid rgba(230,181,74,.4);background:linear-gradient(120deg,rgba(230,181,74,.16),rgba(230,181,74,.04));overflow:hidden}
+.im-pbox .im-polo{margin:0;border:0;border-radius:0;background:none}
+.im-pinfo{display:flex;flex-direction:column;gap:3px;padding:0 12px 10px 52px;font-size:12.5px;line-height:1.4;color:#e8dcc0}
+.im-pinfo span+span{color:#bfae86}
+.im-pact{display:flex;border-top:1px solid rgba(230,181,74,.25)}
+.im-pact a{flex:1;text-align:center;padding:10px 6px;font:600 12.5px/1 'Sora',system-ui,sans-serif;color:#ffe6ad;text-decoration:none;transition:background .2s}
+.im-pact a+a{border-left:1px solid rgba(230,181,74,.25)}
+.im-pact a:hover{background:rgba(230,181,74,.18);color:#fff}
+.im-reqlink{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 14px;border-radius:14px;cursor:pointer;
+  border:1px dashed rgba(230,181,74,.55);background:rgba(230,181,74,.06);color:#e8dcc0;font:500 13px/1.3 'Outfit',system-ui,sans-serif;text-align:left;transition:background .2s,border-color .2s}
+.im-reqlink b{font:700 12.5px/1 'Sora',system-ui,sans-serif;color:#f3d27a;white-space:nowrap}
+.im-reqlink:hover{background:rgba(230,181,74,.16);border-style:solid}
+
+/* scheda della regione */
+.im-rst{padding:12px 14px;border-radius:14px;margin-bottom:14px;background:rgba(58,160,255,.1);border:1px solid rgba(58,160,255,.35);font-size:13px;line-height:1.45;color:#c4d3ef}
+.im-rst b{display:block;font:700 14px/1.25 'Sora',system-ui,sans-serif;color:#fff;margin-bottom:3px}
+.im-rst span{display:block}
+.im-rst small{display:block;margin-top:6px;color:#9fb3d6;font-size:12px}
+.im-rst.has{background:linear-gradient(120deg,rgba(230,181,74,.16),rgba(230,181,74,.04));border-color:rgba(230,181,74,.45)}
+.im-rst.has b{color:#ffe6ad}
+.im-steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:st;display:grid;gap:8px}
+.im-steps li{counter-increment:st;position:relative;padding:0 0 0 38px;font-size:12.5px;line-height:1.35;color:#9fb3d6;min-height:28px}
+.im-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(58,160,255,.16);border:1px solid rgba(58,160,255,.4);color:#bfe0ff;font:800 13px/1 'Sora',system-ui,sans-serif}
+.im-steps b{display:block;color:#fff;font:600 13.5px/1.25 'Sora',system-ui,sans-serif}
+.im-cta.gold{background:linear-gradient(120deg,#b8862a,#e6b54a 60%,#f3d27a);color:#1b1203;box-shadow:0 14px 30px -10px rgba(230,181,74,.75)}
+.im-cta.gold svg{background:rgba(27,18,3,.14)}
+.im-cta.gold:hover svg{transform:translateY(3px)}
+.im-send{display:flex;gap:6px;margin-top:8px}
+.im-send a{flex:1;text-align:center;padding:11px 6px;border-radius:12px;border:1px solid rgba(160,200,255,.22);background:rgba(255,255,255,.05);color:#e4edff;
+  font:600 12.5px/1 'Sora',system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+.im-send a:hover{background:rgba(58,160,255,.2);border-color:rgba(58,160,255,.5)}
+
+/* pulsante «Apri un polo» nell'intestazione */
+.im-reqbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 14px;border-radius:12px;border:1px solid rgba(230,181,74,.55);cursor:pointer;
+  background:linear-gradient(120deg,rgba(230,181,74,.22),rgba(230,181,74,.08));color:#ffe6ad;font:700 13px/1 'Sora',system-ui,sans-serif;transition:background .2s,transform .2s}
+.im-reqbtn:hover{background:linear-gradient(120deg,rgba(230,181,74,.38),rgba(230,181,74,.14));transform:translateY(-1px)}
+.im-reqbtn i{width:20px;height:20px;border-radius:6px;background:var(--im-go);color:#1b1203;display:grid;place-items:center;font:800 15px/1 'Sora',system-ui,sans-serif;font-style:normal}
+.imap.req .im-reqbtn{background:var(--im-go);color:#1b1203}
+@media (min-width:1001px){.im-list{top:316px}}
+/* l'ombra attorno alla citta' scelta copre anche il mare oltre i bordi dell'illustrazione */
+.im-spot{inset:-700px -1500px;background:radial-gradient(circle at calc(var(--sx,561px) + 1500px) calc(var(--sy,701px) + 700px),rgba(3,12,32,0) 0,rgba(3,12,32,0) 105px,rgba(3,12,32,.62) 290px)}
+
+/* pannello delle regioni */
+.im-req{position:absolute;right:26px;top:50%;width:400px;max-height:calc(100% - 36px);z-index:6;display:flex;flex-direction:column;padding:18px 18px 14px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(14,40,92,.97),rgba(5,18,44,.98));border:1px solid rgba(230,181,74,.35);box-shadow:0 40px 80px -24px rgba(0,0,0,.75);
+  transform:translate(40px,-50%) scale(.97);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.im-req.on{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+.im-req-hd{display:flex;justify-content:space-between;align-items:center}
+.im-eyebrow.gold{color:#ffe6ad;background:rgba(230,181,74,.14);border-color:rgba(230,181,74,.45)}
+.im-eyebrow.gold i{background:var(--im-go);box-shadow:0 0 10px var(--im-go)}
+.im-req .im-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.im-req .im-x:hover{background:rgba(220,36,64,.8)}
+.im-req h3{font:800 23px/1.12 'Sora',sans-serif;letter-spacing:-.02em;margin:12px 0 6px;color:#fff}
+.im-req>p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#c4d3ef}
+.im-req-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--im-dim);margin-bottom:10px}
+.im-req-lg span{display:flex;align-items:center;gap:6px}
+.im-req-lg i{width:9px;height:9px;border-radius:50%;border:2px solid var(--im-cy)}
+.im-req-lg i.has{background:var(--im-go);border-color:var(--im-go)}
+.im-req-lg b{color:#fff}
+.im-req-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;min-height:0;padding:2px 4px 2px 0;scrollbar-width:thin;scrollbar-color:rgba(160,200,255,.25) transparent}
+.im-rg{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid rgba(160,200,255,.16);background:rgba(255,255,255,.04);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .2s,border-color .2s,transform .2s}
+.im-rg i{width:9px;height:9px;border-radius:50%;border:2px solid var(--im-cy);flex:none}
+.im-rg b{font:600 12.5px/1.15 'Sora',system-ui,sans-serif;flex:1;min-width:0}
+.im-rg small{font-size:10.5px;color:var(--im-dim);white-space:nowrap}
+.im-rg.has i{background:var(--im-go);border-color:var(--im-go);box-shadow:0 0 8px var(--im-go)}
+.im-rg.has small{color:#f3d27a}
+.im-rg:hover,.im-rg.cur{background:rgba(58,160,255,.16);border-color:rgba(58,160,255,.5);transform:translateY(-1px)}
+.im-req-ft{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,200,255,.14);font:600 12.5px/1.2 'Sora',system-ui,sans-serif}
+.im-req-ft a{color:#bcd2f5;text-decoration:none}
+.im-req-ft a:hover{color:#fff}
+.imap.req .im-hint{opacity:0}
+@media (max-width:1000px){
+  .im-head .im-reqbtn{margin-top:10px}
+}
+@media (max-width:760px){
+  .im-card{max-height:74%}
+  .im-req{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:78%;transform:translateY(110%);padding:14px}
+  .im-req.on{transform:none}
+  .im-req h3{font-size:19px;margin-top:8px}
+  .im-req>p{font-size:12.5px}
+  .imap.req .im-ctrl{opacity:0;pointer-events:none}
+  .im-head .im-reqbtn{padding:8px 11px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){ .im-sun::before{display:none} }
+.polo-anchor{display:block;height:0;scroll-margin-top:80px}
+
 /* POLI APERTI: cartina prima della spiegazione (13 dic 2026) */
 #poli .pmap{margin-bottom:0}
 #poli .pmap+.sec-head{margin-top:60px}
@@ -2931,7 +3041,7 @@ body.rv-lock{overflow:hidden}
       "name": "UNICESD Olympo Firenze | Lauree online, master e certificazioni",
       "description": "La sede di Firenze di UNICESD Olympo: orientamento gratuito, tutor dedicato, lauree online, master e certificazioni.",
       "inLanguage": "it-IT",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-14",
       "isPartOf": {
         "@id": "https://unicesd-olympo.com/#sito"
       },
@@ -7319,7 +7429,8 @@ window.UO_AUTH = window.UO_AUTH || { url: 'https://jalsxmyviroicqrgwvyv.supabase
   function freeCard(r){ cardBox.className='pm-card free-card'; void cardBox.offsetWidth;
     cardBox.innerHTML='<div class="bd"><span class="st" style="color:var(--pm-go)">Regione da aprire</span><h3>Il primo polo in <span>'+esc(r)+'</span> può essere il tuo</h3>'+
       '<p>In '+esc(r)+' la rete UNICESD Olympo non ha ancora un polo. Se hai una struttura idonea, scopri requisiti e condizioni per aprire il polo <b style="color:#fff">'+esc(nextCode||'')+'</b>.</p>'+
-      '<div class="act"><a class="pri" href="#apri-sede">Apri un polo</a><a href="tel:+393509651711">Chiama</a><a href="#" data-pm-reset>&larr; Tutta Italia</a></div></div>' }
+      '<div class="act"><a class="pri" href="#richiesta-polo-'+slugR(r)+'">Richiedi il polo</a><a href="'+(/^https?:/.test(location.protocol)?'/':'')+'modulistica/richiesta-polo/richiesta-polo-'+slugR(r)+'.pdf" download>Modulo PDF</a><a href="#" data-pm-reset>&larr; Tutta Italia</a></div></div>' }
+  function slugR(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') }
   function itemCard(it){ cardBox.className='pm-card'+(it.hq?' is-hq':''); void cardBox.offsetWidth;
     var maps='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(it.addr);
     cardBox.innerHTML='<div class="ph">'+(it.img?'<img src="'+esc(it.img)+'" alt="'+esc(it.alt)+'">':'<div class="hq-art">&#127963;</div>')+
@@ -7442,16 +7553,21 @@ window.UO_AUTH = window.UO_AUTH || { url: 'https://jalsxmyviroicqrgwvyv.supabase
 })();
 
 
-/* ===== POLI APERTI: mappa illustrata d'Italia (13 dicembre 2026) =====
+/* ===== POLI APERTI: mappa illustrata d'Italia (13 dicembre 2026; piu' fluida e con la richiesta del polo per regione dal 14 dicembre) =====
    CITTA: x,y = posizione sull'illustrazione (pixel dell'immagine 1122x1402).
    url = pagina "Vuoi conoscere di più su…": lasciala vuota finché la pagina non esiste (compare l'avviso "in preparazione").
-   polo = se in quella città c'è un polo UNICESD. */
+   polo = se in quella città c'è un polo UNICESD. Indirizzo, telefoni e foto del polo li legge dalla .polo-card con lo stesso
+   data-city (in body.html, dentro .polo-grid); page = pagina dedicata del polo, se esiste.
+   REGIONI: x,y = punto dell'illustrazione su cui vola la mappa quando si sceglie la regione. Se una regione ha un polo
+   lo calcola lo script dalle .polo-card (data-reg): aggiungendo la scheda del nuovo polo la regione diventa «con polo» da sola.
+   Il modulo da scaricare e' modulistica/richiesta-polo/richiesta-polo-<regione>.pdf (lo crea sorgenti/genera_richiesta_polo.py).
+   IMAP_REQ: a chi arrivano le richieste (email, copia, WhatsApp). */
 var IMAP_CITTA=[
  {id:'milano',n:'Milano',su:'su Milano',reg:'Lombardia',x:420,y:362,tags:['Duomo di Milano','Galleria Vittorio Emanuele II','Castello Sforzesco'],
   d:'La capitale della moda e della finanza, con il Duomo gotico e le sue guglie a dominare la piazza.',url:''},
  {id:'firenze',side:'l',n:'Firenze',su:'su Firenze',reg:'Toscana',x:412,y:472,tags:['Cupola del Brunelleschi','Ponte Vecchio','Galleria degli Uffizi'],
   d:'La culla del Rinascimento: Santa Maria del Fiore, gli Uffizi e i palazzi dei Medici.',url:'',
-  polo:{code:'00005',name:'Firenze · CemoForm',href:'#firenze'}},
+  polo:{code:'00005',name:'Firenze · CemoForm',page:'/firenze/'}},
  {id:'pisa',n:'Pisa',su:'su Pisa',reg:'Toscana',x:483,y:492,tags:['Torre pendente','Piazza dei Miracoli','Battistero'],
   d:'Piazza dei Miracoli, patrimonio UNESCO, con la torre pendente più famosa al mondo.',url:''},
  {id:'siena',n:'Siena',su:'su Siena',reg:'Toscana',x:575,y:522,tags:['Piazza del Campo','Torre del Mangia','Duomo di Siena'],
@@ -7462,35 +7578,60 @@ var IMAP_CITTA=[
   d:'Il golfo più famoso del Mediterraneo, il Vesuvio e un centro storico patrimonio UNESCO.',url:''},
  {id:'salerno',n:'Salerno',su:'su Salerno',reg:'Campania',x:616,y:722,tags:['Costiera Amalfitana','Duomo di San Matteo','Lungomare'],
   d:'La porta della Costiera Amalfitana, tra il lungomare e il Duomo di San Matteo.',url:'',
-  polo:{code:'00004',name:'Salerno · ECP Universo Humanitas',href:'#salerno'}},
+  polo:{code:'00004',name:'Salerno · ECP Universo Humanitas'}},
  {id:'bari',n:'Bari',su:'su Bari',reg:'Puglia',x:895,y:738,tags:['Basilica di San Nicola','Bari Vecchia','Castello Normanno-Svevo'],
   d:'Il capoluogo pugliese, tra la Basilica di San Nicola e i vicoli di Bari Vecchia.',url:''},
  {id:'sardegna',n:'Sardegna',su:'sulla Sardegna',reg:'Sardegna',x:200,y:800,tags:['Costa Smeralda','Su Nuraxi di Barumini','Cagliari'],
   d:'Mare cristallino, nuraghi millenari e la Costa Smeralda.',url:''},
  {id:'palermo',side:'l',n:'Palermo',su:'su Palermo',reg:'Sicilia',x:500,y:1010,tags:['Cattedrale','Palazzo dei Normanni','Teatro Massimo'],
   d:'Arabo-normanna e barocca: la città della Cattedrale, della Cappella Palatina e del Teatro Massimo.',url:'',
-  polo:{code:'HQ',name:'Sede centrale UNICESD Olympo',sub:'Via Trabia 1, Palermo',href:'#sedi'},hq:true},
+  polo:{code:'HQ',name:'Sede centrale UNICESD Olympo',sub:'Via Trabia 1, Palermo',addr:'Via Trabia 1, 90133 Palermo',
+        line:'Sede legale e direzionale · sede operativa in Largo Lituania 11',tel:'+393509651711'},hq:true},
  {id:'siracusa',n:'Siracusa',su:'su Siracusa',reg:'Sicilia',x:690,y:962,tags:['Ortigia','Teatro Greco','Fonte Aretusa'],
   d:'Ortigia, il Teatro Greco e la Fonte Aretusa: la Grecia antica in Sicilia.',url:''},
  {id:'agrigento',n:'Agrigento',su:'su Agrigento',reg:'Sicilia',x:612,y:1022,tags:['Valle dei Templi','Tempio della Concordia','Scala dei Turchi'],
   d:'La Valle dei Templi, uno dei siti greci meglio conservati al mondo.',url:'',
-  polo:{code:'00003',name:'Agrigento · Via Carcino 2',href:'#agrigento'}},
+  polo:{code:'00003',name:'Agrigento · Via Carcino 2'}},
  {id:'licata',n:'Licata',su:'su Licata',reg:'Sicilia',x:640,y:1138,tags:['Castel Sant’Angelo','Spiaggia di Mollarella','Centro storico'],
   d:'Città di mare sulla costa meridionale, tra il Castel Sant’Angelo e le spiagge di Mollarella.',url:'',
-  polo:{code:'00001',name:'Global Campus Licata',href:'#licata'}}
+  polo:{code:'00001',name:'Global Campus Licata'}}
 ];
+var IMAP_REGIONI=[
+ {n:"Valle d'Aosta",x:250,y:345},{n:'Piemonte',x:285,y:395},{n:'Liguria',x:175,y:455},{n:'Lombardia',x:430,y:352},
+ {n:'Trentino-Alto Adige',x:555,y:330},{n:'Veneto',x:610,y:372},{n:'Friuli-Venezia Giulia',x:690,y:362},
+ {n:'Emilia-Romagna',x:520,y:430},{n:'Toscana',x:450,y:492},{n:'Umbria',x:560,y:545},{n:'Marche',x:610,y:500},
+ {n:'Lazio',x:460,y:592},{n:'Abruzzo',x:640,y:600},{n:'Molise',x:690,y:648},{n:'Campania',x:700,y:700},
+ {n:'Puglia',x:900,y:770},{n:'Basilicata',x:790,y:800},{n:'Calabria',x:840,y:905},{n:'Sicilia',x:570,y:1060},{n:'Sardegna',x:190,y:820}
+];
+var IMAP_REQ={mail:'Calogero60@unicesd-olympo.com',cc:'Josemilia.palazzolo@unicesd-olympo.com',wa:'393881133550',tel:'+393509651711'};
 (function(){
   var root=document.getElementById('imap'); if(!root) return;
   var $=function(s){return root.querySelector(s)};
-  var C=IMAP_CITTA, W=1122, H=1402, SEA_URL=root.getAttribute('data-sea'); root.style.setProperty('--im-sea','url("'+SEA_URL+'")');
+  var C=IMAP_CITTA, R=IMAP_REGIONI, Q=IMAP_REQ, W=1122, H=1402, SEA_URL=root.getAttribute('data-sea'); root.style.setProperty('--im-sea','url("'+SEA_URL+'")');
+  var pmap=root.closest('.pmap');
   var stage=$('.im-stage'), cam=$('.im-cam'), world=$('.im-world'), pinsBox=$('.im-pins'), spot=$('.im-spot'),
       card=$('.im-card'), body=$('.im-body'), thumb=$('.im-thumb canvas'), regEl=$('.im-reg'), list=$('.im-list'),
       link=$('.im-link path'), linkDot=$('.im-link circle'), toast=$('.im-toast'), base=$('.im-base'),
-      fx=$('.im-fx'), fxc=fx.getContext('2d'), cl=$('.im-clouds'), clc=cl.getContext('2d'), tourBtn=$('[data-tour]');
+      fx=$('.im-fx'), fxc=fx.getContext('2d'), cl=$('.im-clouds'), clc=cl.getContext('2d'), tourBtn=$('[data-tour]'),
+      reqBox=$('.im-req'), reqGrid=$('.im-req-grid');
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
-  var sw=0,sh=0,s0=1, cur={x:W/2,y:H/2,s:1}, fly=null, sel=-1, mob=false;
-  var tilt={x:0,y:0,tx:0,ty:0}, visible=false, started=false;
+  var slug=function(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+  var online=/^https?:/.test(location.protocol);
+  var PDF=(online?'/':'')+'modulistica/richiesta-polo/';
+  var linkTo=function(id,page){ return document.getElementById(id)||!online?'#'+id:page };
+  var sw=0,sh=0,s0=1, cur={x:W/2,y:H/2,s:1}, fly=null, sel=-1, selR=-1, mob=false, pending=null, cardTok=0;
+  var tilt={x:0,y:0,tx:0,ty:0}, visible=false, started=false, sRect={left:0,top:0,width:1,height:1};
+  var pan=null, zoomT=null, drag=null, pinch=null, ptrs={};
+
+  /* ---- poli: dati dalle schede .polo-card ---- */
+  var cards={}, byReg={};
+  [].forEach.call(document.querySelectorAll('#poli .polo-card[data-city]'),function(el){
+    var ps=el.querySelectorAll('.polo-bd p'), cd=el.querySelector('.polo-code b'), h=el.querySelector('h3');
+    var o={city:el.getAttribute('data-city'),reg:el.getAttribute('data-reg')||'',addr:el.getAttribute('data-addr')||'',tel:el.getAttribute('data-tel')||'',
+      mail:el.getAttribute('data-mail')||'',line:ps[1]?ps[1].textContent:'',code:cd?cd.textContent:'',name:h?h.textContent:''};
+    cards[o.city]=o; (byReg[o.reg]=byReg[o.reg]||[]).push(o);
+  });
 
   /* ---- punti e elenco ---- */
   C.forEach(function(c,i){
@@ -7507,56 +7648,107 @@ var IMAP_CITTA=[
     list.appendChild(r); c.row=r;
   });
 
+  /* ---- regioni ---- */
+  var free=0;
+  R.forEach(function(r,i){
+    r.slug=slug(r.n); r.poli=byReg[r.n]||[]; r.hq=C.some(function(c){return c.hq&&c.reg===r.n}); if(!r.poli.length) free++;
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','listitem'); b.className='im-rg'+(r.poli.length?' has':'');
+    b.innerHTML='<i></i><b>'+esc(r.n)+'</b><small>'+(r.poli.length?(r.poli.length===1?'1 polo':r.poli.length+' poli'):'da aprire')+'</small>';
+    b.addEventListener('click',function(){ selectRegion(i) });
+    reqGrid.appendChild(b); r.el=b;
+  });
+  var fr=$('[data-req-free]'); if(fr) fr.textContent=free;
+  function regIndex(n){ for(var i=0;i<R.length;i++) if(R[i].n===n) return i; return -1 }
+
   /* ---- camera ---- */
   function layout(){
-    sw=stage.clientWidth; sh=stage.clientHeight; mob=sw<760;
-    // computer: la mappa riempie lo spazio a destra dell'elenco; il cielo in alto e il mare in basso restano fuori
+    sw=stage.clientWidth; sh=stage.clientHeight; mob=sw<760; measure();
     var L=leftPad(); s0=mob?Math.min(sw/860,sh/820):Math.min((sw-L-16)/W,sh/910);
-    var dpr=Math.min(2,window.devicePixelRatio||1); cl.width=sw*dpr; cl.height=sh*dpr; clc.setTransform(dpr,0,0,dpr,0,0);
-    if(!fly&&sel<0) cur=home();
+    // nuvole a meta' risoluzione: sono morbide, non si nota e costano un quarto
+    cl.width=Math.ceil(sw*.5); cl.height=Math.ceil(sh*.5); clc.setTransform(.5,0,0,.5,0,0);
+    if(!fly&&sel<0&&selR<0) cur=home();
   }
+  function measure(){ var r=stage.getBoundingClientRect(); sRect={left:r.left,top:r.top,width:r.width||1,height:r.height||1} }
   function leftPad(){ return mob?0:(sw>1000?300:0) }
   function home(){ if(mob) return {x:585,y:742,s:s0}; var cx=leftPad()+(sw-leftPad())/2; return {x:W/2-(cx-sw/2)/s0,y:742,s:s0} }
   function anchor(){ return mob?{x:sw/2,y:sh*0.3}:{x:sw*(sw>1000?0.36:0.32),y:sh*0.5} }
-  function cityView(c){ var s=Math.min(1.75,Math.max(s0*1.9,1)); if(mob) s=Math.min(1.4,s0*2.8); var a=anchor(); return {x:c.x-(a.x-sw/2)/s,y:c.y-(a.y-sh/2)/s,s:s} }
+  function viewAt(x,y,s){ var a=anchor(); return {x:x-(a.x-sw/2)/s,y:y-(a.y-sh/2)/s,s:s} }
+  function cityView(c){ var s=Math.min(1.75,Math.max(s0*1.9,1)); if(mob) s=Math.min(1.4,s0*2.8); return viewAt(c.x,c.y,s) }
+  function regionView(r){ var s=Math.min(1.35,Math.max(s0*1.5,.8)); if(mob) s=Math.min(1.1,s0*2.1); return viewAt(r.x,r.y,s) }
   function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2 }
   function flyTo(to,dur){
-    if(RM) dur=1; var from={x:cur.x,y:cur.y,s:cur.s};
-    var d=Math.hypot(to.x-from.x,to.y-from.y); fly={f:from,t:to,t0:performance.now(),dur:dur||Math.min(2200,900+d*1.6),k:Math.min(.38,d/1400)};
+    pan=null; zoomT=null; if(RM) dur=1; var from={x:cur.x,y:cur.y,s:cur.s};
+    var d=Math.hypot(to.x-from.x,to.y-from.y); fly={f:from,t:to,t0:performance.now(),dur:dur||Math.min(2000,850+d*1.4),k:Math.min(.32,d/1500)};
   }
-  function clamp(){ cur.x=Math.max(0,Math.min(W,cur.x)); cur.y=Math.max(0,Math.min(H,cur.y)); cur.s=Math.max(s0*0.8,Math.min(2.6,cur.s)) }
+  function clampS(s){ return Math.max(s0*0.8,Math.min(2.6,s)) }
+  function clamp(){ cur.x=Math.max(0,Math.min(W,cur.x)); cur.y=Math.max(0,Math.min(H,cur.y)); cur.s=clampS(cur.s) }
+  var lastT='', lastC='', lastS=0;
   function apply(){
     var tx=sw/2-cur.x*cur.s, ty=sh/2-cur.y*cur.s;
-    world.style.transform='translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+cur.s.toFixed(4)+')';
-    world.style.setProperty('--is',(1/cur.s).toFixed(4));
-    cam.style.transform='rotateX('+tilt.y.toFixed(2)+'deg) rotateY('+tilt.x.toFixed(2)+'deg)';
+    var t='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+cur.s.toFixed(4)+')';
+    if(t!==lastT){ world.style.transform=t; lastT=t }
+    if(Math.abs(cur.s-lastS)>.0005){ world.style.setProperty('--is',(1/cur.s).toFixed(4)); lastS=cur.s }
+    var c='rotateX('+tilt.y.toFixed(2)+'deg) rotateY('+tilt.x.toFixed(2)+'deg)';
+    if(c!==lastC){ cam.style.transform=c; lastC=c }
   }
   function toScreen(x,y){ return {x:sw/2+(x-cur.x)*cur.s, y:sh/2+(y-cur.y)*cur.s} }
 
-  /* ---- scheda ---- */
+  /* ---- scheda (città o regione) ---- */
+  function openCard(o){
+    root.classList.add('sel'); spot.style.setProperty('--sx',o.x+'px'); spot.style.setProperty('--sy',o.y+'px'); spot.classList.add('on');
+    flyTo(o.view); card.classList.remove('on'); void card.offsetWidth;
+    regEl.textContent=o.reg; drawThumb(o.x,o.y); body.innerHTML=o.html; body.scrollTop=0;
+    var tok=++cardTok; setTimeout(function(){ if(tok===cardTok) card.classList.add('on') }, RM?0:340);
+  }
+  function marks(){
+    C.forEach(function(o,j){ o.el.classList.toggle('cur',j===sel); o.row.classList.toggle('cur',j===sel);
+      o.el.classList.toggle('inreg',selR>=0&&o.reg===R[selR].n) });
+    R.forEach(function(r,j){ r.el.classList.toggle('cur',j===selR) });
+    root.classList.toggle('rsel',selR>=0);
+  }
   function select(i){
     if(i<0){ return close() }
-    var c=C[i]; sel=i; root.classList.add('sel');
-    C.forEach(function(o,j){o.el.classList.toggle('cur',j===i);o.row.classList.toggle('cur',j===i)});
-    spot.style.setProperty('--sx',c.x+'px'); spot.style.setProperty('--sy',c.y+'px'); spot.classList.add('on');
-    flyTo(cityView(c));
-    card.classList.remove('on'); void card.offsetWidth;
-    regEl.textContent=c.reg; drawThumb(c);
+    var c=C[i]; sel=i; selR=-1; closeReq(true); marks();
     var polo='';
-    if(c.polo) polo='<a class="im-polo" href="'+esc(c.polo.href)+'"><i>'+(c.hq?'◆':'P')+'</i><span><b>'+(c.hq?'Sede centrale':'Polo UNICESD n° '+esc(c.polo.code))+'</b>'+esc(c.hq?c.polo.sub:c.polo.name)+'</span></a>';
-    body.innerHTML='<h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p><div class="im-tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+polo+
+    if(c.polo){
+      var p=cards[c.n]||{}, addr=c.polo.addr||p.addr, tel=c.polo.tel||p.tel, mail=p.mail, line=c.polo.line||p.line;
+      polo='<div class="im-pbox"><div class="im-polo"><i>'+(c.hq?'◆':'P')+'</i><span><b>'+(c.hq?'Sede centrale':'Polo UNICESD n° '+esc(c.polo.code))+'</b>'+esc(c.hq?c.polo.sub:c.polo.name)+'</span></div>'+
+        '<div class="im-pinfo">'+(addr?'<span>'+esc(addr)+'</span>':'')+(line?'<span>'+esc(line)+'</span>':'')+'</div><div class="im-pact">'+
+        (tel?'<a href="tel:'+esc(tel)+'">Chiama</a>':mail?'<a href="mailto:'+esc(mail)+'">Scrivi</a>':'')+
+        (addr?'<a href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(addr)+'" target="_blank" rel="noopener">Indicazioni</a>':'')+
+        (c.polo.page&&online?'<a href="'+esc(c.polo.page)+'">Pagina del polo</a>':c.hq?'<a href="'+linkTo('sedi','/sedi/')+'">Tutte le sedi</a>':'')+'</div></div>';
+    }
+    var html='<h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p><div class="im-tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+polo+
       '<a class="im-cta" href="'+(c.url?esc(c.url):'#')+'" data-cta>Vuoi conoscere di più '+esc(c.su)+'?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<button type="button" class="im-reqlink" data-reqreg="'+esc(c.reg)+'"><span>Vuoi aprire un polo in '+esc(c.reg)+'?</span><b>Richiedilo →</b></button>'+
       '<div class="im-nav"><button type="button" data-prev>← '+esc(C[(i-1+C.length)%C.length].n)+'</button><span>'+(i+1)+' / '+C.length+'</span><button type="button" data-next>'+esc(C[(i+1)%C.length].n)+' →</button></div><div class="im-prog"><i></i></div>';
-    setTimeout(function(){ if(sel===i) card.classList.add('on') }, RM?0:380);
+    openCard({x:c.x,y:c.y,view:cityView(c),reg:c.reg,html:html});
   }
-  function close(){
-    sel=-1; root.classList.remove('sel'); card.classList.remove('on'); spot.classList.remove('on');
-    C.forEach(function(o){o.el.classList.remove('cur');o.row.classList.remove('cur')}); flyTo(home());
+  function selectRegion(i){
+    var r=R[i]; stopTour(); sel=-1; selR=i; closeReq(true); marks();
+    var pdf=PDF+'richiesta-polo-'+r.slug+'.pdf', subj='Richiesta apertura polo - '+r.n;
+    var mail='mailto:'+Q.mail+'?cc='+encodeURIComponent(Q.cc)+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Buongiorno,\nvi invio in allegato il modulo di richiesta per aprire un polo UNICESD Olympo in '+r.n+'.\n\nComune:\nReferente:\nTelefono:\n\nGrazie');
+    var wa='https://wa.me/'+Q.wa+'?text='+encodeURIComponent('Buongiorno, vorrei aprire un polo UNICESD Olympo in '+r.n+'. Vi invio il modulo di richiesta compilato.');
+    var st=r.poli.length
+      ?'<div class="im-rst has"><b>'+(r.poli.length===1?'1 polo attivo':r.poli.length+' poli attivi')+(r.hq?' e la sede centrale':'')+'</b><span>'+r.poli.map(function(p){return esc(p.city)+' · polo '+esc(p.code)}).join('<br>')+'</span><small>Puoi chiedere un nuovo polo in un’altra città della regione.</small></div>'
+      :'<div class="im-rst"><b>Nessun polo, per ora</b><span>Il primo polo UNICESD Olympo in '+esc(r.n)+' può essere il tuo.</span></div>';
+    var html='<h3>'+esc(r.n)+'</h3>'+st+
+      '<ol class="im-steps"><li><b>Scarica il modulo</b>già intestato alla regione, si compila anche al computer</li><li><b>Compilalo e firmalo</b>con i dati della struttura e dei locali</li><li><b>Invialo a noi</b>dopo la verifica il nuovo polo compare sulla mappa</li></ol>'+
+      '<a class="im-cta gold" href="'+pdf+'" download>Scarica il modulo PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>'+
+      '<div class="im-send"><a href="'+mail+'">Invia per email</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a><a href="'+linkTo('apri-sede','/apri-una-sede/')+'">Requisiti</a></div>'+
+      '<div class="im-nav"><button type="button" data-allreg>← Tutte le regioni</button><span>'+(i+1)+' / '+R.length+'</span><button type="button" data-rnext>'+esc(R[(i+1)%R.length].n)+' →</button></div>';
+    openCard({x:r.x,y:r.y,view:regionView(r),reg:'Richiesta polo',html:html});
   }
-  function drawThumb(c){
+  function close(keepView){
+    sel=-1; selR=-1; cardTok++; root.classList.remove('sel'); card.classList.remove('on'); spot.classList.remove('on'); marks();
+    if(!keepView) flyTo(home());
+  }
+  function openReq(){ stopTour(); if(sel>=0||selR>=0) close(true); root.classList.add('req'); reqBox.classList.add('on'); reqBox.setAttribute('aria-hidden','false'); flyTo(home()) }
+  function closeReq(quiet){ if(!root.classList.contains('req')) return; root.classList.remove('req'); reqBox.classList.remove('on'); reqBox.setAttribute('aria-hidden','true') }
+  function drawThumb(x,y){
     var r=thumb.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(300,r.width||400), h=Math.max(120,r.height||200);
     thumb.width=w*dpr; thumb.height=h*dpr; var g=thumb.getContext('2d');
-    var vw=290, vh=vw*h/w, sx=Math.max(0,Math.min(W-vw,c.x-vw/2)), sy=Math.max(0,Math.min(H-vh,c.y-vh*0.55));
+    var vw=290, vh=vw*h/w, sx=Math.max(0,Math.min(W-vw,x-vw/2)), sy=Math.max(0,Math.min(H-vh,y-vh*0.55));
     var go=function(){ g.drawImage(base,sx,sy,vw,vh,0,0,thumb.width,thumb.height) };
     if(base.complete) go(); else base.addEventListener('load',go,{once:true});
   }
@@ -7565,68 +7757,97 @@ var IMAP_CITTA=[
     if(t.classList.contains('im-x')){ stopTour(); close() }
     else if(t.hasAttribute('data-prev')){ stopTour(); select((sel-1+C.length)%C.length) }
     else if(t.hasAttribute('data-next')){ stopTour(); select((sel+1)%C.length) }
-    else if(t.hasAttribute('data-cta') && !C[sel].url){ e.preventDefault(); showToast('La pagina dedicata a '+C[sel].n+' è in preparazione.') }
+    else if(t.hasAttribute('data-reqreg')){ var k=regIndex(t.getAttribute('data-reqreg')); if(k>=0) selectRegion(k) }
+    else if(t.hasAttribute('data-allreg')){ openReq() }
+    else if(t.hasAttribute('data-rnext')){ selectRegion((selR+1)%R.length) }
+    else if(t.hasAttribute('data-cta') && sel>=0 && !C[sel].url){ e.preventDefault(); showToast('La pagina dedicata a '+C[sel].n+' è in preparazione.') }
   });
+  root.querySelectorAll('[data-req]').forEach(function(b){ b.addEventListener('click',function(){ root.classList.contains('req')?closeReq():openReq() }) });
+  reqBox.querySelector('[data-req-x]').addEventListener('click',function(){ closeReq() });
   var tt; function showToast(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on')},2600) }
 
   /* ---- tour ---- */
   var tour=null;
-  function startTour(){ root.classList.add('touring'); tourBtn.classList.add('on'); tourBtn.textContent='❚❚ Ferma il tour';
+  function startTour(){ closeReq(); root.classList.add('touring'); tourBtn.classList.add('on'); tourBtn.textContent='❚❚ Ferma il tour';
     var i=sel<0?0:(sel+1)%C.length; select(i); tour={t0:performance.now(),dur:5200} }
   function stopTour(){ if(!tour) return; tour=null; root.classList.remove('touring'); tourBtn.classList.remove('on'); tourBtn.textContent='▶ Tour delle città' }
   tourBtn.addEventListener('click',function(){ tour?stopTour():startTour() });
 
-  /* ---- zoom, trascinamento, tastiera ---- */
+  /* ---- zoom, trascinamento con inerzia, pizzico, tastiera ---- */
   root.querySelectorAll('[data-z]').forEach(function(b){ b.addEventListener('click',function(){
     stopTour(); var z=+b.getAttribute('data-z');
-    if(z===0){ close(); return }
-    flyTo({x:cur.x,y:cur.y,s:Math.max(s0*0.8,Math.min(2.6,cur.s*(z>0?1.5:1/1.5)))},600);
+    if(z===0){ closeReq(); close(); return }
+    flyTo({x:cur.x,y:cur.y,s:clampS(cur.s*(z>0?1.5:1/1.5))},550);
   })});
-  var drag=null;
+  var UI='.im-pin,.im-card,.im-ui,.im-req';
   stage.addEventListener('pointerdown',function(e){
-    if(e.target.closest('.im-pin,.im-card,.im-ui')) return;
-    drag={x:e.clientX,y:e.clientY,cx:cur.x,cy:cur.y,moved:false,id:e.pointerId};
+    if(e.target.closest(UI)) return;
+    measure(); ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(ptrs);
+    if(ids.length===2){ var a=ptrs[ids[0]], b=ptrs[ids[1]]; pinch={d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),s:cur.s}; drag=null; pan=null; fly=null; zoomT=null; stopTour(); return }
+    drag={x:e.clientX,y:e.clientY,cx:cur.x,cy:cur.y,moved:false,id:e.pointerId,hist:[]};
   });
   window.addEventListener('pointermove',function(e){
-    var r=stage.getBoundingClientRect();
-    if(e.target.closest&&e.target.closest('.im-pin,.im-card,.im-ui')||sel>=0){ /* fermo */ }
-    else { tilt.tx=((e.clientX-r.left)/r.width-.5)*1.6; tilt.ty=-((e.clientY-r.top)/r.height-.5)*1.1 }
-    if(!drag) return; var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    if(!drag.moved && Math.hypot(dx,dy)>5){ drag.moved=true; stage.classList.add('drag'); stopTour(); fly=null; try{stage.setPointerCapture(drag.id)}catch(_){} }
-    if(drag.moved){ cur.x=drag.cx-dx/cur.s; cur.y=drag.cy-dy/cur.s; clamp() }
+    if(!pinch&&!drag){
+      if(sel<0&&selR<0&&!(e.target.closest&&e.target.closest(UI))){ tilt.tx=((e.clientX-sRect.left)/sRect.width-.5)*1.6; tilt.ty=-((e.clientY-sRect.top)/sRect.height-.5)*1.1 }
+      return;
+    }
+    if(ptrs[e.pointerId]){ ptrs[e.pointerId].x=e.clientX; ptrs[e.pointerId].y=e.clientY }
+    if(pinch){ var ids=Object.keys(ptrs); if(ids.length<2) return; var a=ptrs[ids[0]], b=ptrs[ids[1]];
+      zoomAround((a.x+b.x)/2-sRect.left,(a.y+b.y)/2-sRect.top,pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d); return }
+    if(e.pointerId!==drag.id) return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved && Math.hypot(dx,dy)>5){ drag.moved=true; stage.classList.add('drag'); stopTour(); fly=null; zoomT=null; try{stage.setPointerCapture(drag.id)}catch(_){} }
+    if(drag.moved){
+      pan={tx:Math.max(0,Math.min(W,drag.cx-dx/cur.s)),ty:Math.max(0,Math.min(H,drag.cy-dy/cur.s)),vx:0,vy:0};
+      drag.hist.push({t:performance.now(),x:e.clientX,y:e.clientY}); if(drag.hist.length>8) drag.hist.shift();
+    }
   });
-  window.addEventListener('pointerup',function(e){
-    if(!drag) return; var m=drag.moved; drag=null; stage.classList.remove('drag');
-    if(!m && sel>=0 && !e.target.closest('.im-pin,.im-card,.im-ui')) close();
-  });
-  stage.addEventListener('wheel',function(e){
-    if(!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); stopTour(); fly=null;
-    var r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  function endPtr(e){
+    delete ptrs[e.pointerId];
+    if(pinch){ if(Object.keys(ptrs).length<2) pinch=null; return }
+    if(!drag||e.pointerId!==drag.id) return; var d=drag; drag=null; stage.classList.remove('drag');
+    if(d.moved){
+      var h=d.hist, now=performance.now(), a=null, b=h[h.length-1];
+      for(var i=h.length-1;i>=0;i--){ if(now-h[i].t>90) break; a=h[i] }
+      if(pan&&a&&b&&b.t>a.t&&now-b.t<60){ var dt=(b.t-a.t)/1000||.016; pan.vx=-(b.x-a.x)/dt/cur.s; pan.vy=-(b.y-a.y)/dt/cur.s;
+        var sp=Math.hypot(pan.vx,pan.vy), mx=2400/cur.s; if(sp>mx){ pan.vx*=mx/sp; pan.vy*=mx/sp } }
+    } else if((sel>=0||selR>=0) && e.type==='pointerup' && !(e.target.closest&&e.target.closest(UI))) close();
+  }
+  window.addEventListener('pointerup',endPtr); window.addEventListener('pointercancel',endPtr);
+  function zoomAround(mx,my,s){
     var wx=cur.x+(mx-sw/2)/cur.s, wy=cur.y+(my-sh/2)/cur.s;
-    cur.s*=Math.exp(-e.deltaY*0.0025); clamp();
-    cur.x=wx-(mx-sw/2)/cur.s; cur.y=wy-(my-sh/2)/cur.s; clamp();
+    cur.s=clampS(s); cur.x=wx-(mx-sw/2)/cur.s; cur.y=wy-(my-sh/2)/cur.s; clamp();
+  }
+  stage.addEventListener('wheel',function(e){
+    if(!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); stopTour(); fly=null; pan=null; measure();
+    var mx=e.clientX-sRect.left, my=e.clientY-sRect.top, k=Math.abs(e.deltaY)<40?.012:.0024;
+    var base=zoomT?zoomT.s:cur.s;
+    zoomT={s:clampS(base*Math.exp(-e.deltaY*k)),mx:mx,my:my,wx:cur.x+(mx-sw/2)/cur.s,wy:cur.y+(my-sh/2)/cur.s};
   },{passive:false});
-  stage.addEventListener('dblclick',function(e){ if(e.target.closest('.im-card,.im-ui')) return; var r=stage.getBoundingClientRect();
-    flyTo({x:cur.x+(e.clientX-r.left-sw/2)/cur.s,y:cur.y+(e.clientY-r.top-sh/2)/cur.s,s:Math.min(2.6,cur.s*1.8)},700) });
+  stage.addEventListener('dblclick',function(e){ if(e.target.closest('.im-card,.im-ui,.im-req')) return; measure();
+    flyTo({x:cur.x+(e.clientX-sRect.left-sw/2)/cur.s,y:cur.y+(e.clientY-sRect.top-sh/2)/cur.s,s:Math.min(2.6,cur.s*1.8)},650) });
   stage.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){ stopTour(); close() }
-    else if(e.key==='ArrowRight'){ stopTour(); select((sel+1)%C.length); e.preventDefault() }
-    else if(e.key==='ArrowLeft'){ stopTour(); select((sel-1+C.length)%C.length); e.preventDefault() }
+    if(e.key==='Escape'){ stopTour(); if(root.classList.contains('req')) closeReq(); else close() }
+    else if(e.key==='ArrowRight'){ stopTour(); if(selR>=0) selectRegion((selR+1)%R.length); else select((sel+1)%C.length); e.preventDefault() }
+    else if(e.key==='ArrowLeft'){ stopTour(); if(selR>=0) selectRegion((selR-1+R.length)%R.length); else select((sel-1+C.length)%C.length); e.preventDefault() }
   });
   stage.addEventListener('pointerleave',function(){ tilt.tx=0; tilt.ty=0 });
+  window.addEventListener('scroll',function(){ measure() },{passive:true});
 
-  /* ---- riflessi sul mare ---- */
-  var sea=null, SW=280, SH=350, glints=[];
+  /* ---- riflessi sul mare (30 al secondo bastano) ---- */
+  var sea=null, SW=280, SH=350, glints=[], gAcc=0;
   (function(){ var im=new Image(); im.onload=function(){ var c=document.createElement('canvas'); c.width=SW; c.height=SH; var g=c.getContext('2d'); g.drawImage(im,0,0,SW,SH);
       var d; try{ d=g.getImageData(0,0,SW,SH).data }catch(_){ return } var pts=[]; for(var i=0;i<SW*SH;i++) if(d[i*4]>170) pts.push(i); sea=pts };
     im.src=SEA_URL; })();
   function glintStep(dt){
+    gAcc+=dt; if(gAcc<1/30) return; dt=gAcc; gAcc=0;
     fxc.clearRect(0,0,561,701); if(!sea||RM) return;
-    while(glints.length<140){ var p=sea[(Math.random()*sea.length)|0]; glints.push({x:(p%SW)*2+Math.random()*2,y:((p/SW)|0)*2+Math.random()*2,t:0,l:.5+Math.random()*1.3,s:.6+Math.random()*1.8}) }
-    fxc.globalCompositeOperation='lighter';
+    while(glints.length<120){ var p=sea[(Math.random()*sea.length)|0]; glints.push({x:(p%SW)*2+Math.random()*2,y:((p/SW)|0)*2+Math.random()*2,t:0,l:.5+Math.random()*1.3,s:.6+Math.random()*1.8}) }
+    fxc.globalCompositeOperation='lighter'; fxc.fillStyle='#fff';
     for(var i=glints.length-1;i>=0;i--){ var g=glints[i]; g.t+=dt; if(g.t>g.l){glints.splice(i,1);continue}
       var a=Math.sin(Math.PI*g.t/g.l), r=g.s*(.6+a);
-      fxc.globalAlpha=a*.9; fxc.fillStyle='#fff'; fxc.beginPath(); fxc.arc(g.x,g.y,r*.55,0,6.283); fxc.fill();
+      fxc.globalAlpha=a*.9; fxc.beginPath(); fxc.arc(g.x,g.y,r*.55,0,6.283); fxc.fill();
       fxc.globalAlpha=a*.5; fxc.fillRect(g.x-r*2.4,g.y-.25,r*4.8,.5); fxc.fillRect(g.x-.25,g.y-r*1.6,.5,r*3.2);
     }
     fxc.globalAlpha=1;
@@ -7634,26 +7855,27 @@ var IMAP_CITTA=[
 
   /* ---- nuvole ---- */
   function cloudSprite(seed){
-    var c=document.createElement('canvas'); c.width=520; c.height=260; var g=c.getContext('2d'), R=function(){seed=(seed*9301+49297)%233280;return seed/233280};
-    for(var i=0;i<70;i++){ var x=90+R()*340, y=130+(R()-.5)*90*Math.sin((x-90)/340*Math.PI), r=30+R()*70*Math.sin((x-90)/340*Math.PI+.2);
+    var c=document.createElement('canvas'); c.width=260; c.height=130; var g=c.getContext('2d'), Rn=function(){seed=(seed*9301+49297)%233280;return seed/233280};
+    g.scale(.5,.5);
+    for(var i=0;i<70;i++){ var x=90+Rn()*340, y=130+(Rn()-.5)*90*Math.sin((x-90)/340*Math.PI), r=30+Rn()*70*Math.sin((x-90)/340*Math.PI+.2);
       var gr=g.createRadialGradient(x,y-r*.2,0,x,y,r); gr.addColorStop(0,'rgba(255,255,255,.22)'); gr.addColorStop(.6,'rgba(240,246,255,.10)'); gr.addColorStop(1,'rgba(220,232,250,0)');
       g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill() }
-    g.globalCompositeOperation='source-atop'; var sh=g.createLinearGradient(0,60,0,240); sh.addColorStop(0,'rgba(255,255,255,0)'); sh.addColorStop(1,'rgba(120,145,190,.35)'); g.fillStyle=sh; g.fillRect(0,0,520,260);
+    g.globalCompositeOperation='source-atop'; var shd=g.createLinearGradient(0,60,0,240); shd.addColorStop(0,'rgba(255,255,255,0)'); shd.addColorStop(1,'rgba(120,145,190,.35)'); g.fillStyle=shd; g.fillRect(0,0,520,260);
     return c;
   }
   var sprites=[cloudSprite(7),cloudSprite(31),cloudSprite(77),cloudSprite(123)], clouds=[];
-  for(var k=0;k<11;k++){ var edge=k%2?1:-1; clouds.push({u:edge>0?0.7+Math.random()*0.45:-0.15+Math.random()*0.4,v:Math.random()*1.05-0.05,z:.5+Math.random()*1.1,sp:.004+Math.random()*.008,a:.35+Math.random()*.45,sp_i:k%4}) }
+  for(var k=0;k<10;k++){ var edge=k%2?1:-1; clouds.push({u:edge>0?0.7+Math.random()*0.45:-0.15+Math.random()*0.4,v:Math.random()*1.05-0.05,z:.5+Math.random()*1.1,sp:.004+Math.random()*.008,a:.35+Math.random()*.45,sp_i:k%4}) }
   var intro=0;
   function cloudStep(dt){
     clc.clearRect(0,0,sw,sh); if(RM) return;
-    var zr=cur.s/s0, h=home(), ox=(cur.x-h.x)*cur.s, oy=(cur.y-h.y)*cur.s, selA=sel>=0?.45:1;
+    var zr=cur.s/s0, h=home(), ox=(cur.x-h.x)*cur.s, oy=(cur.y-h.y)*cur.s, selA=(sel>=0||selR>=0)?.45:1;
     clouds.forEach(function(c){
       c.u+=c.sp*dt; if(c.u>1.25) c.u=-0.35;
       var sc=c.z*(.9+(zr-1)*.35*c.z)*(1+intro*2.4), px=c.u*sw-ox*.25*c.z-tilt.x*6*c.z, py=c.v*sh-oy*.25*c.z+tilt.y*6*c.z;
       var w=520*sc*(sw/1100), hh=260*sc*(sw/1100);
-      // piu' trasparenti al centro, per non coprire le citta'
-      var dx=(px-sw/2)/sw, center=Math.min(1,Math.abs(dx)*2.6+.15); if(sw>1000&&sel<0&&px<sw*.3) center*=.35; if(mob) center*=.4;
-      clc.globalAlpha=Math.min(1,c.a*center*selA+intro*.9);
+      var dx=(px-sw/2)/sw, center=Math.min(1,Math.abs(dx)*2.6+.15); if(sw>1000&&sel<0&&selR<0&&px<sw*.3) center*=.35; if(mob) center*=.4;
+      var al=Math.min(1,c.a*center*selA+intro*.9); if(al<.02) return;
+      clc.globalAlpha=al;
       clc.drawImage(sprites[c.sp_i],px-w/2+(intro*(px-sw/2)*1.6),py-hh/2+(intro*(py-sh/2)*1.2),w,hh);
     });
     if(intro>0){ clc.globalAlpha=intro*.85; clc.fillStyle='#e9f1ff'; clc.fillRect(0,0,sw,sh) }
@@ -7668,30 +7890,64 @@ var IMAP_CITTA=[
       if(fly){ var t=Math.min(1,(now-fly.t0)/fly.dur), e=ease(t), f=fly.f, to=fly.t;
         cur.x=f.x+(to.x-f.x)*e; cur.y=f.y+(to.y-f.y)*e; cur.s=Math.exp(Math.log(f.s)+(Math.log(to.s)-Math.log(f.s))*e)*(1-fly.k*Math.sin(Math.PI*e));
         if(t>=1) fly=null }
+      if(pan){
+        if(!drag){ pan.tx+=pan.vx*dt; pan.ty+=pan.vy*dt; var dmp=Math.exp(-dt*4.2); pan.vx*=dmp; pan.vy*=dmp;
+          if(pan.tx<0||pan.tx>W){ pan.tx=Math.max(0,Math.min(W,pan.tx)); pan.vx=0 } if(pan.ty<0||pan.ty>H){ pan.ty=Math.max(0,Math.min(H,pan.ty)); pan.vy=0 } }
+        var kp=1-Math.exp(-dt*26); cur.x+=(pan.tx-cur.x)*kp; cur.y+=(pan.ty-cur.y)*kp;
+        if(!drag && Math.hypot(pan.vx,pan.vy)*cur.s<6 && Math.hypot(pan.tx-cur.x,pan.ty-cur.y)*cur.s<.3){ cur.x=pan.tx; cur.y=pan.ty; pan=null } }
+      if(zoomT){ var kz=1-Math.exp(-dt*15), ls=Math.log(cur.s); cur.s=Math.exp(ls+(Math.log(zoomT.s)-ls)*kz);
+        cur.x=zoomT.wx-(zoomT.mx-sw/2)/cur.s; cur.y=zoomT.wy-(zoomT.my-sh/2)/cur.s; clamp();
+        if(Math.abs(Math.log(zoomT.s/cur.s))<.0015) zoomT=null }
       if(introT0){ var it=(now-introT0)/2600; intro=Math.max(0,1-ease(Math.min(1,it))); if(it>=1) introT0=0 }
-      if(sel>=0){tilt.tx=tilt.ty=0} tilt.x+=(tilt.tx-tilt.x)*.03; tilt.y+=(tilt.ty-tilt.y)*.03; if(RM){tilt.x=tilt.y=0}
+      if(sel>=0||selR>=0){tilt.tx=tilt.ty=0} var kt=1-Math.exp(-dt*2.2); tilt.x+=(tilt.tx-tilt.x)*kt; tilt.y+=(tilt.ty-tilt.y)*kt; if(RM){tilt.x=tilt.y=0}
       apply(); glintStep(dt); cloudStep(dt);
-      if(sel>=0 && card.classList.contains('on') && !mob){
-        var p=toScreen(C[sel].x,C[sel].y), cr=card.getBoundingClientRect(), sr=stage.getBoundingClientRect(), ex=cr.left-sr.left, ey=cr.top-sr.top+cr.height*.3;
+      var pt=sel>=0?C[sel]:selR>=0?R[selR]:null;
+      if(pt && card.classList.contains('on') && !mob){
+        var p=toScreen(pt.x,pt.y), cr=card.getBoundingClientRect(), ex=cr.left-sRect.left, ey=cr.top-sRect.top+Math.min(cr.height*.3,160);
         link.setAttribute('d','M'+(p.x+14).toFixed(1)+','+p.y.toFixed(1)+' C'+((p.x+ex)/2).toFixed(1)+','+p.y.toFixed(1)+' '+((p.x+ex)/2).toFixed(1)+','+ey.toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1));
         linkDot.setAttribute('cx',ex); linkDot.setAttribute('cy',ey);
       }
-      if(tour){ var tp=(now-tour.t0)/tour.dur, bar=root.querySelector('.im-prog i'); if(bar) bar.style.width=Math.min(100,tp*100)+'%';
+      if(tour){ var tp=(now-tour.t0)/tour.dur, bar=root.querySelector('.im-prog i'); if(bar) bar.style.transform='scaleX('+Math.min(1,tp).toFixed(3)+')';
         if(tp>=1){ tour.t0=now; select((sel+1)%C.length) } }
     }
     requestAnimationFrame(frame);
   }
   function begin(){
     if(started) return; started=true; layout();
+    if(pending){ cur=home(); root.classList.add('ready'); var f=pending; pending=null; f(); return }
     if(RM){ root.classList.add('ready'); return }
     cur={x:W/2,y:H*0.24,s:s0*2.1}; flyTo(home(),2800); introT0=performance.now(); intro=1;
     setTimeout(function(){ root.classList.add('ready') },900);
   }
-  if('ResizeObserver' in window) new ResizeObserver(function(){ if(!stage.clientWidth) return; layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]) } }).observe(stage);
-  window.addEventListener('resize',function(){ layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]); drawThumb(C[sel]) } });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; if(visible) begin() },{threshold:.25}).observe(stage) }
+
+  /* ---- link diretti: #licata, #firenze... (anche dalle schede e dalla mappa scura) e #richiesta-polo[-regione] ---- */
+  function target(h){
+    h=(h||'').replace(/^#/,''); if(!h) return null;
+    for(var i=0;i<C.length;i++) if(C[i].id===h) return function(){ select(i) }.bind(null);
+    if(h==='richiesta-polo') return openReq;
+    if(h.indexOf('richiesta-polo-')===0){ var k=-1, s=h.slice(15); R.forEach(function(r,j){ if(r.slug===s) k=j }); if(k>=0) return function(){ selectRegion(k) } }
+    return null;
+  }
+  function go(h){
+    var fn=null, id=(h||'').replace(/^#/,'');
+    for(var i=0;i<C.length;i++) if(C[i].id===id){ fn=(function(j){ return function(){ select(j) } })(i) }
+    if(!fn) fn=target(h); if(!fn) return false;
+    if(pmap&&pmap.getAttribute('data-view')!=='illu'){ var b=pmap.querySelector('[data-pm-view="illu"]'); if(b) b.click() }
+    var box=pmap||root; setTimeout(function(){ window.scrollTo({top:box.getBoundingClientRect().top+window.scrollY-76,behavior:'smooth'}) },30);
+    if(started) setTimeout(fn,350); else pending=fn;
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||root.contains(a)&&!a.closest('.im-req')) return;
+    if(go(a.getAttribute('href'))) e.preventDefault();
+  });
+  window.addEventListener('hashchange',function(){ go(location.hash) });
+
+  if('ResizeObserver' in window) new ResizeObserver(function(){ if(!stage.clientWidth) return; layout(); if(sel>=0){ fly=null; cur=cityView(C[sel]) } else if(selR>=0){ fly=null; cur=regionView(R[selR]) } }).observe(stage);
+  window.addEventListener('resize',function(){ layout() });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; if(visible){ measure(); begin() } },{threshold:.25}).observe(stage) }
   else { visible=true; begin() }
-  layout(); requestAnimationFrame(frame);
+  layout(); go(location.hash); requestAnimationFrame(frame);
 })();
 
 </script>

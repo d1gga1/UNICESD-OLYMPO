@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=Outfit:wght@200;300;400;500;600;700;800;900&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=cbaeaad7">
+<link rel="stylesheet" href="/assets/css/site.css?v=f0dd7fb7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UNICESD Olympo">
 <meta property="og:locale" content="it_IT">
@@ -56,7 +56,7 @@
     "@type": "ImageObject",
     "url": "https://unicesd-olympo.com/assets/global-campus-licata.webp"
    },
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-14",
    "publisher": {
     "@id": "https://unicesd-olympo.com/#organizzazione"
    }
@@ -293,6 +293,9 @@
 </section>
 <section id="poli" class="ente-page">
   <div class="wrap">
+    <!-- ancore dei poli (14 dic 2026): i blocchi lunghi non ci sono piu', i link #licata #agrigento #salerno #firenze
+         aprono la scheda del polo sulla mappa illustrata (script «POLI APERTI: mappa illustrata»). Per un nuovo polo aggiungi qui la sua ancora. -->
+    <span class="polo-anchor" id="licata"></span><span class="polo-anchor" id="agrigento"></span><span class="polo-anchor" id="salerno"></span><span class="polo-anchor" id="firenze"></span>
     <!-- MAPPA INTERATTIVA DEI POLI (12 dicembre 2026)
          I punti li crea lo script dalle .polo-card qui sotto: ogni scheda ha data-lat, data-lng, data-reg (nome della regione
          come in data-reg dei tracciati), data-tel e data-addr. Per un nuovo polo basta la scheda con questi attributi.
@@ -336,6 +339,7 @@
       <h2>Scopri le città della rete</h2>
       <p>Passa sopra una città per vedere i suoi monumenti, cliccala per volare fin lì.</p>
       <div class="im-legend"><span><i></i>Città</span><span><i></i>Polo UNICESD</span></div>
+      <button type="button" class="im-reqbtn" data-req><i>+</i>Apri un polo nella tua regione</button>
     </div>
     <div class="im-ui im-list" role="list"></div>
     <div class="im-ui im-ctrl">
@@ -350,6 +354,15 @@
       <div class="im-thumb"><canvas></canvas><span class="im-reg"></span><button class="im-x" type="button" aria-label="Chiudi">×</button></div>
       <div class="im-body"></div>
     </article>
+    <!-- RICHIESTA POLO PER REGIONE (14 dic 2026): le regioni le crea lo script da IMAP_REGIONI; i moduli sono in modulistica/richiesta-polo/ -->
+    <section class="im-req" aria-label="Richiedi un polo nella tua regione" aria-hidden="true">
+      <div class="im-req-hd"><span class="im-eyebrow gold"><i></i>Apri un polo</span><button type="button" class="im-x" data-req-x aria-label="Chiudi">×</button></div>
+      <h3>Porta UNICESD Olympo nella tua regione</h3>
+      <p>Scegli la regione: scarichi il modulo di richiesta già intestato, lo compili e ce lo invii. Dopo la verifica il nuovo polo compare sulla mappa.</p>
+      <div class="im-req-lg"><span><i class="has"></i>Con polo attivo</span><span><i></i>Da aprire &middot; <b data-req-free>&nbsp;</b> regioni</span></div>
+      <div class="im-req-grid" role="list"></div>
+      <div class="im-req-ft"><a href="/modulistica/richiesta-polo/richiesta-polo.pdf" download>Modulo generale (PDF)</a><a href="/apri-una-sede/">Requisiti dei locali &rarr;</a></div>
+    </section>
     <div class="im-toast"></div>
     <div class="im-intro"><span>UNICESD Olympo · Italia</span></div>
   </div>
@@ -472,161 +485,6 @@
       </a>
     </div>
 
-    <!-- LICATA - GLOBAL CAMPUS -->
-    <div class="feature rv-s dark" style="margin-top:44px" id="licata">
-      <div class="feat-grid">
-        <div>
-          <div class="eyebrow"><em></em> Polo n&deg; 00001 &middot; Agrigento</div>
-          <h2>Licata, <span class="grad">Global Campus</span></h2>
-          <p>Sulla costa agrigentina, in <b>Corso Umberto 37</b>, c'&egrave; <b>Global Campus Licata</b>, sede affiliata alla rete <b>UNICESD Olympo</b>. &Egrave; il punto di riferimento per chi, tra Licata e la provincia di Agrigento, vuole iscriversi all'universit&agrave;, riprendere gli studi o certificare le proprie competenze senza dover andare a Palermo.</p>
-          <p>In sede si fanno orientamento, iscrizioni e assistenza allo studente, con lo stesso metodo e gli stessi percorsi del Centro Studi.</p>
-          <a href="/la-voce-dell-olympo/#vo-licata-inaugurazione" class="lic-inaug"><span>&#127870;</span><span><b>Domenica 8 novembre 2026, ore 19:00</b> &mdash; grande inaugurazione della nuova sede, con brindisi d'onore. Vedi la locandina &rarr;</span></a>
-          <div class="partners">
-            <span class="partner">Universit&agrave; telematiche e residenziali</span>
-            <span class="partner">Scuole superiori e formazione professionale</span>
-            <span class="partner">Orientamento e percorsi formativi</span>
-            <span class="partner">Certificazioni linguistiche e informatiche</span>
-            <span class="partner">Scuola, lavoro e fondi professionali</span>
-            <span class="partner">Internazionalizzazione e mobilit&agrave;</span>
-          </div>
-          <div class="proto" style="margin-top:22px"><img width="1200" height="900" src="/assets/licata-ufficio.webp" alt="L'ufficio di Global Campus Licata, sede affiliata UNICESD Olympo in Corso Umberto 37" loading="lazy" decoding="async" style="height:auto"></div>
-          <div class="hero-cta" style="opacity:1;animation:none">
-            <a href="tel:+393401555552" class="btn btn-g" data-cursor>340 155 5552</a>
-            <a href="tel:+393278126622" class="btn btn-g" data-cursor>327 812 6622</a>
-            <a href="mailto:globalcampuslicata@gmail.com" class="btn btn-p" data-cursor><span>Scrivi a Global Campus</span><span class="shine"></span></a>
-          </div>
-        </div>
-        <div>
-          <div class="proto"><img width="900" height="1351" src="/assets/global-campus-licata.webp" alt="Locandina di Global Campus Licata, affiliata alla rete UNICESD Olympo" loading="lazy" decoding="async" style="height:auto"></div>
-          <div class="feat-box" style="margin-top:18px">
-            <div class="fb-row"><span>Indirizzo</span><b>Corso Umberto 37</b></div>
-            <div class="fb-row"><span>CAP</span><b>92027 Licata (AG)</b></div>
-            <div class="fb-row"><span>Email</span><b>globalcampuslicata@gmail.com</b></div>
-            <div class="fb-row"><span>Sito</span><b><a href="https://www.globalcampuslicata.com" target="_blank" rel="noopener" style="color:inherit">globalcampuslicata.com</a></b></div>
-            <div class="fb-row"><span>Codice polo</span><b>00001</b></div>
-            <div class="fb-row"><span>Rapporto</span><b>Affiliata alla rete</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- AGRIGENTO - VIA CARCINO 2 (vetrina nr. 0003) -->
-    <div class="feature rv-s dark" style="margin-top:44px" id="agrigento">
-      <div class="feat-grid">
-        <div>
-          <div class="eyebrow"><em></em> Polo n&deg; 00003 &middot; Nuova sede</div>
-          <h2>Agrigento, <span class="grad">Via Carcino 2</span></h2>
-          <p><b>Formazione sotto casa.</b> In <b>Via Carcino 2</b> apre la nuova sede di Agrigento della rete <b>UNICESD Olympo</b>, insieme a <b>Capimed Servizi</b>: un unico polo formativo per il tuo futuro, con <b>eCampus Universit&agrave;</b>, <b>Universit&agrave; degli Studi Link</b>, <b>Janus &ndash; Istituto Superiore per la Formazione</b> e <b>OrientaCampus</b>.</p>
-          <p>In sede trovi la segreteria per orientamento e iscrizioni, le aule per la formazione e spazi moderni e funzionali per incontri e consulenze. <i>Insieme per la formazione del futuro.</i></p>
-          <div class="partners">
-            <span class="partner">Formazione universitaria</span>
-            <span class="partner">Formazione online</span>
-            <span class="partner">Orientamento e consulenza</span>
-            <span class="partner">Certificazioni e corsi professionali</span>
-            <span class="partner">Servizi socio-assistenziali</span>
-            <span class="partner">Supporto ai territori</span>
-          </div>
-          <div class="proto" style="margin-top:22px"><img width="1000" height="750" src="/assets/agrigento-sede.webp" alt="L'ingresso della sede UNICESD Olympo e Capimed Servizi in Via Carcino 2 ad Agrigento" loading="lazy" decoding="async" style="height:auto"></div>
-          <p style="margin-top:22px"><b>Per maggiori informazioni chiamaci ai numeri <a href="tel:+393509651711" style="color:inherit">350 965 1711</a> e <a href="tel:+393393693105" style="color:inherit">339 369 3105</a>.</b></p>
-          <div class="hero-cta" style="opacity:1;animation:none">
-            <a href="tel:+393509651711" class="btn btn-g" data-cursor>350 965 1711</a>
-            <a href="tel:+393393693105" class="btn btn-g" data-cursor>339 369 3105</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Carcino+2+Agrigento" target="_blank" rel="noopener" class="btn btn-p" data-cursor><span>Come arrivare</span><span class="shine"></span></a>
-          </div>
-        </div>
-        <div>
-          <a class="proto" href="/assets/agrigento-capimed-locandina.webp" target="_blank" rel="noopener" style="display:block" aria-label="Apri a schermo intero la locandina della nuova sede di Agrigento"><img width="1290" height="1953" src="/assets/agrigento-capimed-locandina.webp" alt="Locandina: nuova sede di Agrigento in Via Carcino 2, UNICESD Olympo con Capimed Servizi, eCampus, Universit&agrave; Link, Janus e OrientaCampus" loading="lazy" decoding="async" style="height:auto"></a>
-          <div class="feat-box" style="margin-top:18px">
-            <div class="fb-row"><span>Indirizzo</span><b>Via Carcino 2</b></div>
-            <div class="fb-row"><span>CAP</span><b>92100 Agrigento</b></div>
-            <div class="fb-row"><span>Telefono</span><b>350 965 1711 &middot; 339 369 3105</b></div>
-            <div class="fb-row"><span>Insieme a</span><b>Capimed Servizi</b></div>
-            <div class="fb-row"><span>Codice polo</span><b>00003</b></div>
-            <div class="fb-row"><span>Vetrina</span><b>nr. 0003</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SALERNO - ECP UNIVERSO HUMANITAS (polo 00004) -->
-    <div class="feature rv-s dark" style="margin-top:44px" id="salerno">
-      <div class="feat-grid">
-        <div>
-          <div class="eyebrow"><em></em> Polo n&deg; 00004 &middot; Nuova sede</div>
-          <h2>Salerno, <span class="grad">ECP Universo Humanitas</span></h2>
-          <p>Sul lungomare di Salerno, in <b>Via Lungomare Colombo 128/A</b>, apre l'<b>ECP Universo Humanitas &ndash; Centro di Orientamento e Formazione</b>: nasce dalla collaborazione fra <b>UNICESD Olympo</b> e l'<b>Universit&agrave; Popolare Universo Humanitas</b>, guidata dal CEO <b>Roberto Schiavone</b>.</p>
-          <p>Qui trovi orientamento e tutoraggio per scegliere il percorso giusto e l'assistenza per l'iscrizione, con i corsi del catalogo UNICESD Olympo: lauree, master e post-laurea, percorsi FORM 30 e 42 CFU, certificazioni linguistiche (inglese, spagnolo, francese) e informatiche.</p>
-          <div class="partners">
-            <span class="partner">Corsi di laurea</span>
-            <span class="partner">Master e post-laurea</span>
-            <span class="partner">Certificazioni linguistiche</span>
-            <span class="partner">Certificazioni informatiche</span>
-            <span class="partner">Orientamento universitario</span>
-            <span class="partner">Iscrizioni universitarie</span>
-          </div>
-          <div class="proto" style="margin-top:22px"><img width="800" height="600" src="/assets/salerno-lungomare.webp" alt="Veduta illustrativa del lungomare di Salerno" loading="lazy" decoding="async" style="height:auto"></div>
-          <p style="margin-top:8px;font-size:.8em;opacity:.7">Veduta illustrativa del lungomare di Salerno.</p>
-          <p style="margin-top:18px"><b>Per informazioni scrivi a <a href="mailto:info@universitapopolareuniversohumanitas.it" style="color:inherit;overflow-wrap:anywhere">info@universitapopolareuniversohumanitas.it</a> oppure chiama UNICESD Olympo al <a href="tel:+393509651711" style="color:inherit">350 965 1711</a>.</b></p>
-          <div class="hero-cta" style="opacity:1;animation:none">
-            <a href="mailto:info@universitapopolareuniversohumanitas.it?subject=Informazioni%20ECP%20Salerno" class="btn btn-g" data-cursor>Scrivi all'ECP</a>
-            <a href="tel:+393509651711" class="btn btn-g" data-cursor>350 965 1711</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Lungomare+Colombo+128%2FA+Salerno" target="_blank" rel="noopener" class="btn btn-p" data-cursor><span>Come arrivare</span><span class="shine"></span></a>
-          </div>
-          <p style="margin-top:18px;font-size:.8em;opacity:.7">La denominazione ECP identifica la collaborazione con UNICESD Olympo. Ammissioni e titoli di studio restano di competenza degli atenei e degli enti formatori che li rilasciano.</p>
-        </div>
-        <div>
-          <a class="proto" href="/assets/voce/ecp-salerno-locandina.webp" target="_blank" rel="noopener" style="display:block" aria-label="Apri a schermo intero la locandina dell'ECP Universo Humanitas di Salerno"><img width="1290" height="1923" src="/assets/voce/ecp-salerno-locandina.webp" alt="Locandina: ECP Universo Humanitas Salerno in collaborazione con UNICESD Olympo. Corsi di laurea, master e post laurea, certificazioni linguistiche e informatiche, orientamento e iscrizioni universitarie. Via Lungomare Colombo 128/A, Salerno" loading="lazy" decoding="async" style="height:auto"></a>
-          <div class="feat-box" style="margin-top:18px">
-            <div class="fb-row"><span>Indirizzo</span><b>Via Lungomare Colombo 128/A</b></div>
-            <div class="fb-row"><span>CAP</span><b>84128 Salerno (SA)</b></div>
-            <div class="fb-row"><span>Gestito da</span><b>Universit&agrave; Popolare Universo Humanitas</b></div>
-            <div class="fb-row"><span>CEO</span><b>Roberto Schiavone</b></div>
-            <div class="fb-row"><span>Email</span><b style="overflow-wrap:anywhere">info@universitapopolareuniversohumanitas.it</b></div>
-            <div class="fb-row"><span>PEC</span><b>uphumanitas@pec.it</b></div>
-            <div class="fb-row"><span>Codice polo</span><b>00004</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- FIRENZE - CEMOFORM (polo 00005) -->
-    <div class="feature rv-s dark" style="margin-top:44px" id="firenze">
-      <div class="feat-grid">
-        <div>
-          <div class="eyebrow"><em></em> Polo n&deg; 00005 &middot; Nuova sede</div>
-          <h2>Firenze, <span class="grad">polo di studio CemoForm</span></h2>
-          <p>In <b>Via Gordigiani 38c</b> c'&egrave; il polo di Firenze della rete <b>UNICESD Olympo</b>: il <b>polo di studio CemoForm</b>, con <b>e-Campus Universit&agrave;</b>. Un polo formativo moderno al servizio degli studenti e del territorio, con <b>sede d'esame</b> e <b>saletta per lo studio condiviso</b>.</p>
-          <p>In collaborazione per orientamento universitario, corsi di laurea, master, certificazioni linguistiche e informatiche, formazione professionale e percorsi e-learning.</p>
-          <div class="partners">
-            <span class="partner">Orientamento universitario</span>
-            <span class="partner">Corsi di laurea</span>
-            <span class="partner">Master</span>
-            <span class="partner">Certificazioni</span>
-            <span class="partner">Formazione e-learning</span>
-            <span class="partner">Percorsi professionalizzanti</span>
-          </div>
-          <p style="margin-top:18px"><b>Per informazioni scrivi a <a href="mailto:unicesd.firenze@gmail.com?subject=Informazioni%20polo%20di%20Firenze" style="color:inherit;overflow-wrap:anywhere">unicesd.firenze@gmail.com</a> oppure chiama il <a href="tel:+393926299663" style="color:inherit">392 629 9663</a>.</b></p>
-          <div class="hero-cta" style="opacity:1;animation:none">
-            <a href="mailto:unicesd.firenze@gmail.com?subject=Informazioni%20polo%20di%20Firenze" class="btn btn-g" data-cursor>Scrivi al polo</a>
-            <a href="tel:+393926299663" class="btn btn-g" data-cursor>392 629 9663</a>
-            <a href="https://unicesd-olympo.com/firenze/" class="btn btn-g" data-cursor>La pagina di Firenze</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Gordigiani+38c+Firenze" target="_blank" rel="noopener" class="btn btn-p" data-cursor><span>Come arrivare</span><span class="shine"></span></a>
-          </div>
-        </div>
-        <div>
-          <a class="proto" href="/assets/voce/polo-firenze-locandina.webp" target="_blank" rel="noopener" style="display:block" aria-label="Apri a schermo intero la locandina del polo di Firenze"><img width="765" height="1024" src="/assets/voce/polo-firenze-locandina.webp" alt="Locandina: Polo di studio CemoForm, e-Campus Universit&agrave;, con UNICESD Olympo. Via Gordigiani 38c, Firenze. Orientamento universitario, formazione e-learning, certificazioni, percorsi professionalizzanti" loading="lazy" decoding="async" style="height:auto"></a>
-          <div class="feat-box" style="margin-top:18px">
-            <div class="fb-row"><span>Indirizzo</span><b>Via Gordigiani 38c, Firenze</b></div>
-            <div class="fb-row"><span>Sede partner</span><b>CemoForm</b></div>
-            <div class="fb-row"><span>Servizi in sede</span><b>Sede d'esame e saletta studio</b></div>
-            <div class="fb-row"><span>Telefono</span><b>+39 392 629 9663</b></div>
-            <div class="fb-row"><span>Email</span><b style="overflow-wrap:anywhere">unicesd.firenze@gmail.com</b></div>
-            <div class="fb-row"><span>Codice polo</span><b>00005</b></div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 <section id="iscrizione">
@@ -1179,5 +1037,5 @@
 </div>
 
 <script>window.UO_PAGES={"c1": "/corsi-di-laurea/giurisprudenza/", "c2": "/corsi-di-laurea/economia-aziendale/", "c3": "/corsi-di-laurea/scienze-psicologiche/", "c4": "/corsi-di-laurea/scienze-educazione/", "c5": "/corsi-di-laurea/ingegneria-informatica/", "c7": "/corsi-di-laurea/amministratori-di-condominio/", "c6": "/corsi-di-laurea/scienze-motorie/", "m1": "/master-made-in-italy-global-leadership/", "m2": "/master-universitari/management-imprese-turistiche/", "m3": "/master-universitari/didattica-innovazione-digitale/", "m4": "/master-universitari/diritto-impresa-internazionale/", "m5": "/master-universitari/data-analytics-business/", "m6": "/master-universitari/management-sanitario/", "k1": "/certificazioni/informatiche/", "k2": "/certificazioni/linguistiche/", "k3": "/certificazioni/graduatorie-scuola/", "s1": "/corsi-singoli-cfu/", "s2": "/riconoscimento-cfu/", "s3": "/formazione-aziendale/"};</script>
-<script src="/assets/js/site.js?v=9f7be34f" defer></script>
+<script src="/assets/js/site.js?v=226b9d40" defer></script>
 </body></html>

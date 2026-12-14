@@ -2777,6 +2777,116 @@ body.rv-lock{overflow:hidden}
 @media (max-width:760px){.pmap[data-view="illu"] .pm-chips{display:none}}
 
 
+/* ===== POLI APERTI: mappa illustrata piu' fluida + richiesta del polo per regione (14 dicembre 2026) =====
+   Fluidita': niente backdrop-filter sopra la mappa che si muove, niente animazioni che ridipingono superfici grandi
+   (mare, riflessi, grana); restano solo animazioni di trasformazione e opacita', che fa la scheda video. */
+.im-stage{contain:layout paint}
+.im-grain{display:none}
+.im-ocean::before,.im-sea{animation:none}
+.im-ocean::after{animation:none;mix-blend-mode:normal;opacity:.3}
+.im-sun{animation:none;background:none;overflow:hidden}
+.im-sun::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(105deg,transparent 15%,rgba(255,240,210,.55) 50%,transparent 85%);
+  transform:translate3d(-100%,0,0);animation:imSweep2 9s ease-in-out infinite;will-change:transform}
+@keyframes imSweep2{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(190%,0,0)}}
+.im-lab{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,20,50,.88)}
+.im-ctrl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,20,50,.88)}
+.im-thumb .im-x,.im-thumb .im-reg{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,18,44,.75)}
+.im-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(14,40,92,.97),rgba(5,18,44,.98));
+  display:flex;flex-direction:column;max-height:calc(100% - 36px)}
+.im-thumb{flex:none;height:150px}
+.im-body{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(160,200,255,.25) transparent}
+.im-prog i{width:100%;transform:scaleX(0);transform-origin:0 50%}
+.im-pin .im-in2{will-change:transform}
+.imap.rsel .im-pin.inreg{opacity:1}
+
+/* scheda del polo dentro la scheda della citta' */
+.im-pbox{margin-bottom:14px;border-radius:16px;border:1px solid rgba(230,181,74,.4);background:linear-gradient(120deg,rgba(230,181,74,.16),rgba(230,181,74,.04));overflow:hidden}
+.im-pbox .im-polo{margin:0;border:0;border-radius:0;background:none}
+.im-pinfo{display:flex;flex-direction:column;gap:3px;padding:0 12px 10px 52px;font-size:12.5px;line-height:1.4;color:#e8dcc0}
+.im-pinfo span+span{color:#bfae86}
+.im-pact{display:flex;border-top:1px solid rgba(230,181,74,.25)}
+.im-pact a{flex:1;text-align:center;padding:10px 6px;font:600 12.5px/1 'Sora',system-ui,sans-serif;color:#ffe6ad;text-decoration:none;transition:background .2s}
+.im-pact a+a{border-left:1px solid rgba(230,181,74,.25)}
+.im-pact a:hover{background:rgba(230,181,74,.18);color:#fff}
+.im-reqlink{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 14px;border-radius:14px;cursor:pointer;
+  border:1px dashed rgba(230,181,74,.55);background:rgba(230,181,74,.06);color:#e8dcc0;font:500 13px/1.3 'Outfit',system-ui,sans-serif;text-align:left;transition:background .2s,border-color .2s}
+.im-reqlink b{font:700 12.5px/1 'Sora',system-ui,sans-serif;color:#f3d27a;white-space:nowrap}
+.im-reqlink:hover{background:rgba(230,181,74,.16);border-style:solid}
+
+/* scheda della regione */
+.im-rst{padding:12px 14px;border-radius:14px;margin-bottom:14px;background:rgba(58,160,255,.1);border:1px solid rgba(58,160,255,.35);font-size:13px;line-height:1.45;color:#c4d3ef}
+.im-rst b{display:block;font:700 14px/1.25 'Sora',system-ui,sans-serif;color:#fff;margin-bottom:3px}
+.im-rst span{display:block}
+.im-rst small{display:block;margin-top:6px;color:#9fb3d6;font-size:12px}
+.im-rst.has{background:linear-gradient(120deg,rgba(230,181,74,.16),rgba(230,181,74,.04));border-color:rgba(230,181,74,.45)}
+.im-rst.has b{color:#ffe6ad}
+.im-steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:st;display:grid;gap:8px}
+.im-steps li{counter-increment:st;position:relative;padding:0 0 0 38px;font-size:12.5px;line-height:1.35;color:#9fb3d6;min-height:28px}
+.im-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(58,160,255,.16);border:1px solid rgba(58,160,255,.4);color:#bfe0ff;font:800 13px/1 'Sora',system-ui,sans-serif}
+.im-steps b{display:block;color:#fff;font:600 13.5px/1.25 'Sora',system-ui,sans-serif}
+.im-cta.gold{background:linear-gradient(120deg,#b8862a,#e6b54a 60%,#f3d27a);color:#1b1203;box-shadow:0 14px 30px -10px rgba(230,181,74,.75)}
+.im-cta.gold svg{background:rgba(27,18,3,.14)}
+.im-cta.gold:hover svg{transform:translateY(3px)}
+.im-send{display:flex;gap:6px;margin-top:8px}
+.im-send a{flex:1;text-align:center;padding:11px 6px;border-radius:12px;border:1px solid rgba(160,200,255,.22);background:rgba(255,255,255,.05);color:#e4edff;
+  font:600 12.5px/1 'Sora',system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+.im-send a:hover{background:rgba(58,160,255,.2);border-color:rgba(58,160,255,.5)}
+
+/* pulsante «Apri un polo» nell'intestazione */
+.im-reqbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 14px;border-radius:12px;border:1px solid rgba(230,181,74,.55);cursor:pointer;
+  background:linear-gradient(120deg,rgba(230,181,74,.22),rgba(230,181,74,.08));color:#ffe6ad;font:700 13px/1 'Sora',system-ui,sans-serif;transition:background .2s,transform .2s}
+.im-reqbtn:hover{background:linear-gradient(120deg,rgba(230,181,74,.38),rgba(230,181,74,.14));transform:translateY(-1px)}
+.im-reqbtn i{width:20px;height:20px;border-radius:6px;background:var(--im-go);color:#1b1203;display:grid;place-items:center;font:800 15px/1 'Sora',system-ui,sans-serif;font-style:normal}
+.imap.req .im-reqbtn{background:var(--im-go);color:#1b1203}
+@media (min-width:1001px){.im-list{top:316px}}
+/* l'ombra attorno alla citta' scelta copre anche il mare oltre i bordi dell'illustrazione */
+.im-spot{inset:-700px -1500px;background:radial-gradient(circle at calc(var(--sx,561px) + 1500px) calc(var(--sy,701px) + 700px),rgba(3,12,32,0) 0,rgba(3,12,32,0) 105px,rgba(3,12,32,.62) 290px)}
+
+/* pannello delle regioni */
+.im-req{position:absolute;right:26px;top:50%;width:400px;max-height:calc(100% - 36px);z-index:6;display:flex;flex-direction:column;padding:18px 18px 14px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(14,40,92,.97),rgba(5,18,44,.98));border:1px solid rgba(230,181,74,.35);box-shadow:0 40px 80px -24px rgba(0,0,0,.75);
+  transform:translate(40px,-50%) scale(.97);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.im-req.on{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+.im-req-hd{display:flex;justify-content:space-between;align-items:center}
+.im-eyebrow.gold{color:#ffe6ad;background:rgba(230,181,74,.14);border-color:rgba(230,181,74,.45)}
+.im-eyebrow.gold i{background:var(--im-go);box-shadow:0 0 10px var(--im-go)}
+.im-req .im-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.im-req .im-x:hover{background:rgba(220,36,64,.8)}
+.im-req h3{font:800 23px/1.12 'Sora',sans-serif;letter-spacing:-.02em;margin:12px 0 6px;color:#fff}
+.im-req>p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#c4d3ef}
+.im-req-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--im-dim);margin-bottom:10px}
+.im-req-lg span{display:flex;align-items:center;gap:6px}
+.im-req-lg i{width:9px;height:9px;border-radius:50%;border:2px solid var(--im-cy)}
+.im-req-lg i.has{background:var(--im-go);border-color:var(--im-go)}
+.im-req-lg b{color:#fff}
+.im-req-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;min-height:0;padding:2px 4px 2px 0;scrollbar-width:thin;scrollbar-color:rgba(160,200,255,.25) transparent}
+.im-rg{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid rgba(160,200,255,.16);background:rgba(255,255,255,.04);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .2s,border-color .2s,transform .2s}
+.im-rg i{width:9px;height:9px;border-radius:50%;border:2px solid var(--im-cy);flex:none}
+.im-rg b{font:600 12.5px/1.15 'Sora',system-ui,sans-serif;flex:1;min-width:0}
+.im-rg small{font-size:10.5px;color:var(--im-dim);white-space:nowrap}
+.im-rg.has i{background:var(--im-go);border-color:var(--im-go);box-shadow:0 0 8px var(--im-go)}
+.im-rg.has small{color:#f3d27a}
+.im-rg:hover,.im-rg.cur{background:rgba(58,160,255,.16);border-color:rgba(58,160,255,.5);transform:translateY(-1px)}
+.im-req-ft{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,200,255,.14);font:600 12.5px/1.2 'Sora',system-ui,sans-serif}
+.im-req-ft a{color:#bcd2f5;text-decoration:none}
+.im-req-ft a:hover{color:#fff}
+.imap.req .im-hint{opacity:0}
+@media (max-width:1000px){
+  .im-head .im-reqbtn{margin-top:10px}
+}
+@media (max-width:760px){
+  .im-card{max-height:74%}
+  .im-req{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:78%;transform:translateY(110%);padding:14px}
+  .im-req.on{transform:none}
+  .im-req h3{font-size:19px;margin-top:8px}
+  .im-req>p{font-size:12.5px}
+  .imap.req .im-ctrl{opacity:0;pointer-events:none}
+  .im-head .im-reqbtn{padding:8px 11px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){ .im-sun::before{display:none} }
+.polo-anchor{display:block;height:0;scroll-margin-top:80px}
+
 /* POLI APERTI: cartina prima della spiegazione (13 dic 2026) */
 #poli .pmap{margin-bottom:0}
 #poli .pmap+.sec-head{margin-top:60px}
